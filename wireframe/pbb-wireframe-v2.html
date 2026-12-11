@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PBB · Luxury Architectural Wireframe v2 — pebblesbusinessbay.com</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root,
+    [data-theme="ivory"] {
+      --bg: #FAF7F2;
+      --surface: #F2ECE1;
+      --surface-alt: #EAE2D3;
+      --ink: #1A1816;
+      --muted: #6E655A;
+      --line: #D7CCB9;
+      --gold: #B08948;
+      --gold-soft: rgba(176, 137, 72, 0.12);
+      --gold-ink: #FAF7F2;
+      --bezel: #262320;
+    }
+
+    [data-theme="midnight"] {
+      --bg: #0B1016;
+      --surface: #121923;
+      --surface-alt: #18212E;
+      --ink: #F3EFE6;
+      --muted: #98A2B3;
+      --line: #273244;
+      --gold: #D4B47A;
+      --gold-soft: rgba(212, 180, 122, 0.14);
+      --gold-ink: #0B1016;
+      --bezel: #1F2937;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-serif-lux {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .draft-grid {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, var(--gold-soft) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--gold-soft) 1px, transparent 1px);
+    }
+
+    .wire-diag {
+      background-image:
+        linear-gradient(to top right, transparent calc(50% - 0.5px), var(--line) calc(50% - 0.5px), var(--line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--line) calc(50% - 0.5px), var(--line) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.7; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+  </style>
+</head>
+<body data-theme="ivory" class="antialiased m-0 p-0">
+
+  <!-- Studio Control Header -->
+  <header style="background-color: var(--surface); border-color: var(--line);" class="sticky top-0 z-50 border-b backdrop-blur px-4 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span style="background-color: var(--gold); color: var(--gold-ink);" class="px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold tracking-widest uppercase">
+          PBB 
+        </span>
+        <span class="font-serif-lux text-sm sm:text-base tracking-wide">Architectural Wireframe</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Theme Toggle -->
+        <div style="border-color: var(--line); background-color: var(--bg);" class="inline-flex rounded-lg border p-0.5 text-xs">
+          <button id="theme-ivory" onclick="setTheme('ivory')" style="background-color: var(--gold); color: var(--gold-ink);" class="px-2.5 py-1 rounded-md font-medium transition-colors">
+            Atelier Ivory
+          </button>
+          <button id="theme-midnight" onclick="setTheme('midnight')" style="color: var(--muted);" class="px-2.5 py-1 rounded-md font-medium transition-colors">
+            Midnight Blueprint
+          </button>
+        </div>
+
+        <!-- Viewport Toggle -->
+        <div style="border-color: var(--line); background-color: var(--bg);" class="inline-flex rounded-lg border p-0.5 text-xs">
+          <button id="btn-desktop" onclick="setViewport('desktop')" style="background-color: var(--gold); color: var(--gold-ink);" class="px-2.5 py-1 rounded-md font-medium transition-colors">
+            Desktop (1280px)
+          </button>
+          <button id="btn-mobile" onclick="setViewport('mobile')" style="color: var(--muted);" class="px-2.5 py-1 rounded-md font-medium transition-colors">
+            Mobile (375px)
+          </button>
+        </div>
+
+        <!-- Hotspot Pins Toggle -->
+        <button id="btn-pins" onclick="togglePins()" style="border-color: var(--gold); color: var(--gold); background-color: var(--bg);" class="px-3 py-1 rounded-lg border text-xs font-mono font-semibold tracking-wider transition-colors">
+          Pins: ON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drafting Stage -->
+  <main class="draft-grid min-h-screen py-8 px-3 sm:px-6">
+    <div id="canvas-frame" style="background-color: var(--bg); border-color: var(--line);" class="mx-auto transition-all duration-300 max-w-5xl rounded-2xl border shadow-xl overflow-x-clip relative">
+
+      <!-- Desktop Browser Bar -->
+      <div id="desktop-chrome" style="background-color: var(--surface); border-color: var(--line); color: var(--muted);" class="flex items-center justify-between px-4 py-2.5 border-b text-xs">
+        <div class="flex items-center gap-1.5">
+          <span style="border-color: var(--line);" class="w-2.5 h-2.5 rounded-full border"></span>
+          <span style="border-color: var(--line);" class="w-2.5 h-2.5 rounded-full border"></span>
+          <span style="border-color: var(--line);" class="w-2.5 h-2.5 rounded-full border"></span>
+        </div>
+        <div style="border-color: var(--line); background-color: var(--bg);" class="px-4 py-0.5 rounded-full border font-mono text-[11px] tracking-wide">
+          https://pebblesbusinessbay.com/
+        </div>
+        <span class="font-mono text-[11px] uppercase tracking-widest">1280px</span>
+      </div>
+
+      <!-- Mobile Dynamic Island Bezel (hidden on desktop) -->
+      <div id="mobile-chrome" style="background-color: var(--surface); border-color: var(--line);" class="hidden flex-col items-center pt-2.5 pb-2 border-b">
+        <div style="background-color: var(--bezel);" class="w-24 h-5 rounded-full flex items-center justify-end px-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400/50"></span>
+        </div>
+        <div style="color: var(--muted);" class="mt-1.5 font-mono text-[10px] tracking-wider">pebblesbusinessbay.com · 375px</div>
+      </div>
+
+      <!-- 01. NAVBAR -->
+      <section id="sec-nav" style="border-color: var(--line); background-color: var(--surface);" class="relative border-b px-4 py-3">
+        <!-- Hotspot Pin 01 -->
+        <button onclick="openPin(1)" class="hotspot-pin absolute right-3 top-2 z-20 w-7 h-7 rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-110" style="background-color: var(--gold); color: var(--gold-ink);" title="Inspect Navbar Spec">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(35deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
+
+        <div style="border-color: var(--line); background-color: var(--bg);" class="flex items-center justify-between gap-3 border rounded-xl px-4 py-2.5">
+          <div style="border-color: var(--gold); color: var(--ink);" class="shrink-0 px-3 py-1.5 border border-dashed rounded text-xs font-serif-lux tracking-wider font-semibold">
+            PBB_Final-logo
+          </div>
+
+          <!-- Desktop 7-item straight clickable menu -->
+          <nav style="color: var(--muted);" class="desktop-only flex items-center gap-3.5 lg:gap-5 text-[11px] uppercase tracking-[0.14em] font-mono overflow-x-auto whitespace-nowrap pr-6">
+            <button onclick="openModal('nav', 'Location')" style="color: var(--ink); border-color: var(--gold);" class="border-b pb-0.5 font-semibold uppercase hover:opacity-80">Location</button>
+            <button onclick="openModal('nav', 'Building Plan')" class="uppercase hover:opacity-80">Building Plan</button>
+            <button onclick="openModal('nav', '360 Experience')" class="uppercase hover:opacity-80">360 Experience</button>
+            <button onclick="openModal('nav', 'Resources')" class="uppercase hover:opacity-80">Resources</button>
+            <button onclick="openModal('nav', 'Developer')" class="uppercase hover:opacity-80">Developer</button>
+            <button onclick="openModal('brochure')" style="color: var(--gold);" class="hover:underline uppercase">E-Brochure</button>
+            <button onclick="openModal('concierge')" class="uppercase hover:opacity-80">Contact</button>
+          </nav>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="openModal('menu')" style="border-color: var(--line);" class="mobile-only hidden items-center justify-center w-9 h-9 border rounded-lg hover:opacity-80 mr-5" aria-label="Open Mobile Menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <line x1="3" y1="7" x2="21" y2="7" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="17" x2="21" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- 02. HERO VIDEO -->
+      <section id="sec-hero" style="border-color: var(--line);" class="relative border-b p-4 sm:p-6">
+        <button onclick="openPin(2)" class="hotspot-pin absolute right-3 top-3 z-20 w-7 h-7 rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-110" style="background-color: var(--gold); color: var(--gold-ink);" title="Inspect Hero Video Spec">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(35deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
+
+        <div style="border-color: var(--line); background-color: var(--surface);" class="relative border rounded-2xl overflow-hidden">
+          <!-- Architectural Crosshairs -->
+          <span style="color: var(--gold);" class="absolute top-2 left-3 text-xs font-mono opacity-60">+</span>
+          <span style="color: var(--gold);" class="absolute bottom-2 right-3 text-xs font-mono opacity-60">+</span>
+
+          <!-- Rule-of-thirds overlay (visible when paused) -->
+          <div id="hero-thirds" class="hidden pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3">
+            <div style="border-color: var(--gold);" class="border-r border-b opacity-25"></div>
+            <div style="border-color: var(--gold);" class="border-r border-b opacity-25"></div>
+            <div style="border-color: var(--gold);" class="border-b opacity-25"></div>
+            <div style="border-color: var(--gold);" class="border-r border-b opacity-25"></div>
+            <div style="border-color: var(--gold);" class="border-r border-b opacity-25"></div>
+            <div style="border-color: var(--gold);" class="border-b opacity-25"></div>
+            <div style="border-color: var(--gold);" class="border-r opacity-25"></div>
+            <div style="border-color: var(--gold);" class="border-r opacity-25"></div>
+            <div></div>
+          </div>
+
+          <div class="wire-diag h-72 sm:h-96 flex flex-col justify-between p-5 sm:p-7 relative">
+            <div class="flex justify-between items-start gap-2">
+              <span id="hero-status" style="border-color: var(--line); background-color: var(--bg);" class="px-3 py-1 rounded-full border text-[11px] font-mono tracking-wider uppercase">
+                ● Hero Video · Autoplay Loop
+              </span>
+              <span style="border-color: var(--line); background-color: var(--bg); color: var(--muted);" class="px-3 py-1 rounded-full border text-[11px] font-mono">
+                16:9 Architectural Film
+              </span>
+            </div>
+
+            <!-- Interactive Play/Pause Ring -->
+            <div class="self-center flex flex-col items-center gap-2">
+              <button onclick="toggleHeroPlay()" class="relative w-14 h-14 rounded-full flex items-center justify-center transition-transform hover:scale-105" style="border: 1.5px solid var(--gold); background-color: var(--bg);">
+                <span id="hero-pulse" style="border: 1px solid var(--gold);" class="pulse-ring absolute inset-0 rounded-full"></span>
+                <svg id="hero-icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold);">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </button>
+              <span style="background-color: var(--bg); border-color: var(--line); color: var(--muted);" class="px-2.5 py-0.5 rounded-full border text-[10px] font-mono uppercase tracking-widest">
+                Click to Toggle Frame Grid
+              </span>
+            </div>
+
+            <!-- Bottom-Left Editorial Overlay -->
+            <div style="border-color: var(--line); background-color: var(--bg);" class="max-w-md border rounded-xl p-4 shadow-sm">
+              <p style="color: var(--gold);" class="text-[10px] font-mono uppercase tracking-[0.28em]">
+                Pebbles Business Bay
+              </p>
+              <h1 class="font-serif-lux text-lg sm:text-2xl tracking-wide mt-1">
+                Hero Video Headline Overlay
+              </h1>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. BRAND STATEMENT -->
+      <section id="sec-brand" style="border-color: var(--line); background-color: var(--surface);" class="relative border-b p-6 sm:p-10">
+        <button onclick="openPin(3)" class="hotspot-pin absolute right-3 top-3 z-20 w-7 h-7 rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-110" style="background-color: var(--gold); color: var(--gold-ink);" title="Inspect BrandStatement Spec">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(35deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
+
+        <div style="border-color: var(--line); background-color: var(--bg);" class="max-w-2xl mx-auto text-center border rounded-2xl p-8 sm:p-12 space-y-5 relative">
+          <p style="color: var(--gold);" class="text-[10px] font-mono uppercase tracking-[0.3em]">03 / Philosophy</p>
+          <h2 class="font-serif-lux text-2xl sm:text-3xl tracking-tight">Spaces Designed for Modern Business</h2>
+          <div style="background-color: var(--gold);" class="mx-auto w-14 h-px"></div>
+          <p style="color: var(--muted);" class="text-xs sm:text-sm leading-relaxed max-w-lg mx-auto">
+            Editorial philosophy placeholder highlighting Pebbles Business Bay's architectural vision, spatial craft, and enduring commercial value.
+          </p>
+          <div class="pt-2">
+            <span style="border-color: var(--gold); color: var(--gold);" class="inline-block px-6 py-2 rounded-full border text-[11px] font-mono uppercase tracking-[0.2em]">
+              About Developer
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. FEATURED PROJECTS (1 PANEL: COMMERCIAL PROJECT) -->
+      <section id="sec-projects" style="border-color: var(--line);" class="relative border-b p-5 sm:p-8">
+        <button onclick="openPin(4)" class="hotspot-pin absolute right-3 top-3 z-20 w-7 h-7 rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-110" style="background-color: var(--gold); color: var(--gold-ink);" title="Inspect Commercial Project Spec">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(35deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
+
+        <div class="mb-6 flex items-end justify-between gap-4">
+          <div style="border-color: var(--gold);" class="border-l-2 pl-3.5">
+            <p style="color: var(--gold);" class="text-[10px] font-mono uppercase tracking-[0.28em]">04 / Flagship Landmark</p>
+            <h2 class="font-serif-lux text-xl sm:text-2xl mt-1">Commercial Showcase</h2>
+          </div>
+          <span style="color: var(--muted);" class="desktop-only text-[11px] font-mono">12-COL EDITORIAL SPLIT</span>
+        </div>
+
+        <div style="border-color: var(--line); background-color: var(--surface);" class="project-row grid grid-cols-1 md:grid-cols-12 gap-5 items-center border rounded-2xl p-4 sm:p-5">
+          <div style="border-color: var(--line); background-color: var(--bg);" class="proj-media md:col-span-8 wire-diag aspect-[16/9] border rounded-xl relative p-4 flex flex-col justify-between">
+            <span style="border-color: var(--gold); color: var(--gold); background-color: var(--bg);" class="self-start px-3 py-1 rounded-full border text-[10px] font-mono uppercase tracking-widest">
+              Signature Highlight
+            </span>
+            <span style="border-color: var(--line); background-color: var(--bg); color: var(--muted);" class="self-center px-3 py-1 rounded-full border text-[11px] font-mono">
+              16:10 Architectural Visual
+            </span>
+          </div>
+          <div class="proj-copy md:col-span-4 space-y-3 p-2">
+            <p style="color: var(--gold);" class="text-[10px] font-mono uppercase tracking-[0.25em]">PBB · Commercial</p>
+            <h3 class="font-serif-lux text-xl">Commercial Project</h3>
+            <p style="color: var(--muted);" class="text-xs italic">Tagline placeholder for flagship commercial hub</p>
+            <div class="space-y-2 pt-1">
+              <div style="background-color: var(--line);" class="h-2 w-full rounded-full"></div>
+              <div style="background-color: var(--line);" class="h-2 w-5/6 rounded-full"></div>
+              <div style="background-color: var(--line);" class="h-2 w-4/6 rounded-full"></div>
+            </div>
+            <div class="pt-3">
+              <span style="border-color: var(--gold); color: var(--ink);" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest border-b pb-1">
+                Explore Space →
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. OUR LEGACY -->
+      <section id="sec-legacy" style="border-color: var(--line); background-color: var(--surface);" class="relative border-b p-5 sm:p-8">
+        <button onclick="openPin(5)" class="hotspot-pin absolute right-3 top-3 z-20 w-7 h-7 rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-110" style="background-color: var(--gold); color: var(--gold-ink);" title="Inspect Legacy Spec">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(35deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
+
+        <div style="border-color: var(--line); background-color: var(--bg);" class="border rounded-2xl p-6 sm:p-10 text-center space-y-6">
+          <div class="max-w-xl mx-auto space-y-2.5">
+            <span style="border-color: var(--gold); color: var(--gold);" class="px-3 py-0.5 rounded-full border text-[10px] font-mono uppercase tracking-[0.25em]">PBB Track Record</span>
+            <h2 class="font-serif-lux text-2xl sm:text-3xl tracking-wide">OUR LEGACY</h2>
+            <p style="color: var(--muted);" class="text-xs sm:text-sm">
+              Generic PBB legacy statement highlighting architectural trust, delivery precision, and commercial benchmarks.
+            </p>
+          </div>
+          <div id="legacy-grid" style="border-color: var(--line);" class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t pt-7 max-w-3xl mx-auto">
+            <div style="border-color: var(--line);" class="border border-dashed rounded-xl p-4">
+              <div class="font-serif-lux text-3xl">00+</div>
+              <div style="background-color: var(--gold);" class="mx-auto my-2.5 w-8 h-px"></div>
+              <div style="color: var(--muted);" class="text-[11px] font-mono uppercase tracking-widest">Years Experience</div>
+            </div>
+            <div style="border-color: var(--line);" class="border border-dashed rounded-xl p-4">
+              <div class="font-serif-lux text-3xl">00+</div>
+              <div style="background-color: var(--gold);" class="mx-auto my-2.5 w-8 h-px"></div>
+              <div style="color: var(--muted);" class="text-[11px] font-mono uppercase tracking-widest">Delivered Projects</div>
+            </div>
+            <div style="border-color: var(--line);" class="border border-dashed rounded-xl p-4">
+              <div class="font-serif-lux text-3xl">00+</div>
+              <div style="background-color: var(--gold);" class="mx-auto my-2.5 w-8 h-px"></div>
+              <div style="color: var(--muted);" class="text-[11px] font-mono uppercase tracking-widest">Happy Clients</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. WHY CHOOSE PBB -->
+      <section id="sec-pillars" style="border-color: var(--line);" class="relative border-b p-5 sm:p-8">
+        <button onclick="openPin(6)" class="hotspot-pin absolute right-3 top-3 z-20 w-7 h-7 rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-110" style="background-color: var(--gold); color: var(--gold-ink);" title="Inspect Why Choose pbb Spec">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(35deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
+
+        <div class="mb-6">
+          <p style="color: var(--gold);" class="text-[10px] font-mono uppercase tracking-[0.28em]">06 / Core Pillars</p>
+          <h2 class="font-serif-lux text-2xl mt-1">Why Choose pbb</h2>
+          <p style="color: var(--muted);" class="text-xs mt-1">Five architectural & service pillars defining Pebbles Business Bay.</p>
+        </div>
+
+        <div id="pillars-grid" class="grid grid-cols-2 md:grid-cols-5 gap-4 items-start">
+          <!-- Pillar 1 -->
+          <div style="border-color: var(--line); background-color: var(--surface);" class="border rounded-xl p-3 space-y-2.5">
+            <div style="border-color: var(--line); background-color: var(--bg); color: var(--muted);" class="wire-diag aspect-[3/4] border rounded-lg flex items-end justify-end p-2 text-[10px] font-mono">3:4</div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="color: var(--gold);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div class="font-serif-lux text-sm">Pillar 01</div>
+            <div style="color: var(--muted);" class="text-[11px]">Short pillar caption</div>
+          </div>
+          <!-- Pillar 2 -->
+          <div style="border-color: var(--line); background-color: var(--surface);" class="pillar-stagger-5 border rounded-xl p-3 space-y-2.5 md:mt-6">
+            <div style="border-color: var(--line); background-color: var(--bg); color: var(--muted);" class="wire-diag aspect-[3/4] border rounded-lg flex items-end justify-end p-2 text-[10px] font-mono">3:4</div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="color: var(--gold);"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <div class="font-serif-lux text-sm">Pillar 02</div>
+            <div style="color: var(--muted);" class="text-[11px]">Short pillar caption</div>
+          </div>
+          <!-- Pillar 3 -->
+          <div style="border-color: var(--line); background-color: var(--surface);" class="pillar-stagger-10 border rounded-xl p-3 space-y-2.5 md:mt-12">
+            <div style="border-color: var(--line); background-color: var(--bg); color: var(--muted);" class="wire-diag aspect-[3/4] border rounded-lg flex items-end justify-end p-2 text-[10px] font-mono">3:4</div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="color: var(--gold);"><polygon points="12 2 15 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9 9 12 2"/></svg>
+            <div class="font-serif-lux text-sm">Pillar 03</div>
+            <div style="color: var(--muted);" class="text-[11px]">Short pillar caption</div>
+          </div>
+          <!-- Pillar 4 -->
+          <div style="border-color: var(--line); background-color: var(--surface);" class="pillar-stagger-5 border rounded-xl p-3 space-y-2.5 md:mt-6">
+            <div style="border-color: var(--line); background-color: var(--bg); color: var(--muted);" class="wire-diag aspect-[3/4] border rounded-lg flex items-end justify-end p-2 text-[10px] font-mono">3:4</div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="color: var(--gold);"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg>
+            <div class="font-serif-lux text-sm">Pillar 04</div>
+            <div style="color: var(--muted);" class="text-[11px]">Short pillar caption</div>
+          </div>
+          <!-- Pillar 5 -->
+          <div style="border-color: var(--line); background-color: var(--surface);" class="border rounded-xl p-3 space-y-2.5">
+            <div style="border-color: var(--line); background-color: var(--bg); color: var(--muted);" class="wire-diag aspect-[3/4] border rounded-lg flex items-end justify-end p-2 text-[10px] font-mono">3:4</div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="color: var(--gold);"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+            <div class="font-serif-lux text-sm">Pillar 05</div>
+            <div style="color: var(--muted);" class="text-[11px]">Short pillar caption</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. CLOSING CTA -->
+      <section id="sec-closing" style="border-color: var(--line); background-color: var(--surface);" class="relative border-b p-5 sm:p-8">
+        <button onclick="openPin(7)" class="hotspot-pin absolute right-3 top-3 z-20 w-7 h-7 rounded-full flex items-center justify-center shadow-md transition-transform hover:scale-110" style="background-color: var(--gold); color: var(--gold-ink);" title="Inspect Closing & Sticky Spec">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(35deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
+
+        <div style="border-color: var(--line); background-color: var(--bg);" class="relative border rounded-2xl p-8 sm:p-12 overflow-hidden text-center">
+          <div style="border-color: var(--line); color: var(--muted);" class="desktop-only hidden sm:flex absolute inset-y-0 left-0 w-1/5 wire-diag opacity-40 border-r items-center justify-center text-[10px] font-mono">Faded Left</div>
+          <div style="border-color: var(--line); color: var(--muted);" class="desktop-only hidden sm:flex absolute inset-y-0 right-0 w-1/5 wire-diag opacity-40 border-l items-center justify-center text-[10px] font-mono">Faded Right</div>
+
+          <div class="relative z-10 max-w-md mx-auto space-y-3">
+            <p style="color: var(--gold);" class="text-[10px] font-mono uppercase tracking-[0.28em]">Private Invitation</p>
+            <h2 class="font-serif-lux text-2xl">Your Business Belongs Here</h2>
+            <p style="color: var(--muted);" class="text-xs">Explore Pebbles Business Bay and schedule a private walkthrough.</p>
+            <div class="pt-3 flex flex-wrap justify-center gap-3">
+              <button onclick="openModal('brochure')" style="background-color: var(--gold); color: var(--gold-ink);" class="px-5 py-2.5 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider hover:opacity-90">
+                Download E-Brochure
+              </button>
+              <button onclick="openModal('concierge')" style="border-color: var(--line);" class="px-5 py-2.5 rounded-full border text-[11px] font-mono font-semibold uppercase tracking-wider hover:opacity-80">
+                Schedule a Visit
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. FOOTER -->
+      <section id="sec-footer" style="border-color: var(--line);" class="border-b p-5 sm:p-8">
+        <div style="border-color: var(--line); background-color: var(--surface);" class="border rounded-2xl p-5 sm:p-6 space-y-5">
+          <div id="footer-grid" class="grid grid-cols-1 md:grid-cols-12 gap-5 text-xs">
+            <div style="border-color: var(--line); background-color: var(--bg);" class="footer-col-4 md:col-span-4 space-y-2 border border-dashed rounded-xl p-4">
+              <div style="border-color: var(--gold);" class="w-36 py-1.5 border rounded text-center font-serif-lux font-semibold">PBB_Final-logo</div>
+              <p style="color: var(--muted);" class="text-[11px]">Pebbles Business Bay tagline + Social Icons</p>
+            </div>
+            <div style="border-color: var(--line); background-color: var(--bg);" class="footer-col-4 md:col-span-4 space-y-2 border border-dashed rounded-xl p-4">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider">Site & Office</div>
+              <p style="color: var(--muted);" class="text-[11px]">Site Address · Corporate Office · Phone · Email</p>
+            </div>
+            <div style="border-color: var(--line); background-color: var(--bg);" class="footer-col-2 md:col-span-2 space-y-1.5 border border-dashed rounded-xl p-4">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider">Navigation</div>
+              <div style="color: var(--muted);" class="text-[11px]">Location, Building Plan, Gallery, 360 Experience</div>
+            </div>
+            <div style="border-color: var(--line); background-color: var(--bg);" class="footer-col-2 md:col-span-2 space-y-1.5 border border-dashed rounded-xl p-4">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-wider">Resources</div>
+              <div style="color: var(--muted);" class="text-[11px]">Developer, Certifications, E-Brochure, Contact</div>
+            </div>
+          </div>
+          <div style="border-color: var(--line); color: var(--muted);" class="border-t pt-3 flex flex-wrap justify-between gap-2 text-[11px] font-mono">
+            <span>© Pebbles Business Bay. All rights reserved.</span>
+            <span>Terms · Privacy · Disclaimer</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09. STICKY CONCIERGE BAR -->
+      <section id="sec-sticky" class="sticky bottom-3 z-40 pointer-events-none px-4 pb-3 pt-2">
+        <div id="sticky-container" class="flex justify-end">
+          <div style="border-color: var(--gold); background-color: var(--surface);" class="pointer-events-auto inline-flex items-center gap-2 rounded-full border px-3 py-1.5 shadow-lg text-xs font-mono">
+            <button onclick="openModal('share')" style="border-color: var(--line);" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border hover:opacity-80">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span>Share</span>
+            </button>
+            <button onclick="openModal('whatsapp')" style="border-color: var(--line);" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border hover:opacity-80">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp</span>
+            </button>
+            <button onclick="openModal('concierge')" style="background-color: var(--gold); color: var(--gold-ink);" class="px-3.5 py-1 rounded-full font-semibold hover:opacity-90">
+              Enquire
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Bottom Home Bar (hidden on desktop) -->
+      <div id="mobile-home-bar" style="background-color: var(--surface); border-color: var(--line);" class="hidden justify-center py-2 border-t">
+        <span style="background-color: var(--muted);" class="w-28 h-1 rounded-full opacity-50"></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Hotspot Spec Drawer -->
+  <div id="pin-drawer" class="hidden fixed bottom-5 left-5 z-50 max-w-sm w-[90vw] rounded-2xl border p-4 shadow-2xl" style="background-color: var(--surface); border-color: var(--gold);">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <span id="pin-badge" style="color: var(--gold);" class="text-[10px] font-mono uppercase tracking-[0.25em]">SPEC 01 / 07</span>
+        <h4 id="pin-title" class="font-serif-lux text-base mt-0.5">Title</h4>
+      </div>
+      <button onclick="closePin()" style="border-color: var(--line);" class="w-7 h-7 rounded-full border text-xs flex items-center justify-center">✕</button>
+    </div>
+    <p id="pin-body" style="color: var(--muted);" class="text-xs leading-relaxed mt-2.5"></p>
+    <div style="border-color: var(--line);" class="mt-3 pt-2.5 border-t flex items-center justify-between text-[11px] font-mono">
+      <button onclick="stepPin(-1)" class="hover:underline">← Prev</button>
+      <button onclick="stepPin(1)" style="color: var(--gold);" class="hover:underline">Next Pin →</button>
+    </div>
+  </div>
+
+  <!-- Interactive Wireframe Modal (Concierge / Brochure / Mobile Menu / Share) -->
+  <div id="wire-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div style="background-color: var(--bg); border-color: var(--gold);" class="max-w-md w-full rounded-2xl border p-6 shadow-2xl relative space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="modal-kicker" style="color: var(--gold);" class="text-[10px] font-mono uppercase tracking-[0.28em]">WIREFRAME FLOW</span>
+          <h3 id="modal-title" class="font-serif-lux text-xl mt-0.5">Modal Title</h3>
+        </div>
+        <button onclick="closeModal()" style="border-color: var(--line);" class="w-8 h-8 rounded-full border text-xs flex items-center justify-center">✕</button>
+      </div>
+      <div id="modal-content" class="text-xs space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    let pinsVisible = true;
+    let currentPin = 1;
+    let heroPlaying = true;
+
+    const pinSpecs = {
+      1: {
+        title: "Fixed Architectural Navbar",
+        body: "Desktop displays PBB_Final-logo with 7 direct clickable anchors (Location to Contact) in a single crisp hairline row. On mobile, it collapses into a minimal hamburger trigger opening a full-screen clickable editorial index."
+      },
+      2: {
+        title: "Hero Background Film",
+        body: "Full-bleed 16:9 video establishes immediate scale within 3 seconds. The bottom-left editorial overlay frames the brand without obstructing architectural visuals."
+      },
+      3: {
+        title: "Editorial Brand Statement",
+        body: "Generous negative space creates a calm, museum-grade pause—signaling confidence and bespoke quality rather than noisy mass-market sales copy."
+      },
+      4: {
+        title: "Single Flagship Commercial Showcase",
+        body: "12-column asymmetric split (8-col visual dominance + 4-col brief) keeps 100% focus on the flagship Commercial Project with a clear Explore transition."
+      },
+      5: {
+        title: "Our Legacy Pedigree Strip",
+        body: "Contrasting surface band featuring 3 clean 2-digit + '+' wireframe metrics (00+) to validate developer track record and delivery credibility."
+      },
+      6: {
+        title: "Why Choose pbb — 5 Pillars",
+        body: "Staggered 5-column editorial rhythm on desktop; automatically snaps to an evenly aligned 2-column grid on mobile so cards stay crisp and balanced."
+      },
+      7: {
+        title: "Private Concierge & Sticky Bar",
+        body: "Dual closing invitations (E-Brochure & Schedule a Visit) paired with a persistent sticky pill (Share · WhatsApp · Enquire) always within thumb reach."
+      }
+    };
+
+    function setTheme(theme) {
+      document.body.setAttribute("data-theme", theme);
+      const bI = document.getElementById("theme-ivory");
+      const bM = document.getElementById("theme-midnight");
+      if (theme === "ivory") {
+        bI.style.cssText = "background-color: var(--gold); color: var(--gold-ink);";
+        bM.style.cssText = "background-color: transparent; color: var(--muted);";
+      } else {
+        bM.style.cssText = "background-color: var(--gold); color: var(--gold-ink);";
+        bI.style.cssText = "background-color: transparent; color: var(--muted);";
+      }
+    }
+
+    function setViewport(mode) {
+      const frame = document.getElementById("canvas-frame");
+      const dChrome = document.getElementById("desktop-chrome");
+      const mChrome = document.getElementById("mobile-chrome");
+      const mHome = document.getElementById("mobile-home-bar");
+      const btnD = document.getElementById("btn-desktop");
+      const btnM = document.getElementById("btn-mobile");
+      const desktopEls = document.querySelectorAll(".desktop-only");
+      const mobileEls = document.querySelectorAll(".mobile-only");
+      const sticky = document.getElementById("sticky-container");
+      const legacy = document.getElementById("legacy-grid");
+      const pillars = document.getElementById("pillars-grid");
+      const footer = document.getElementById("footer-grid");
+      const projRows = document.querySelectorAll(".project-row");
+
+      if (mode === "mobile") {
+        frame.classList.remove("max-w-5xl", "rounded-2xl", "border");
+        frame.classList.add("max-w-[390px]", "rounded-[38px]", "border-[6px]");
+        frame.style.borderColor = "var(--bezel)";
+        dChrome.classList.add("hidden");
+        mChrome.classList.remove("hidden"); mChrome.classList.add("flex");
+        mHome.classList.remove("hidden"); mHome.classList.add("flex");
+
+        btnM.style.cssText = "background-color: var(--gold); color: var(--gold-ink);";
+        btnD.style.cssText = "background-color: transparent; color: var(--muted);";
+
+        desktopEls.forEach(el => el.classList.add("hidden"));
+        mobileEls.forEach(el => { el.classList.remove("hidden"); el.classList.add("flex"); });
+
+        sticky.className = "flex justify-center";
+        legacy.className = "grid grid-cols-1 gap-4 border-t pt-6 max-w-3xl mx-auto";
+        pillars.className = "grid grid-cols-2 gap-3 items-stretch";
+        document.querySelectorAll(".pillar-stagger-5").forEach(el => el.classList.remove("md:mt-6"));
+        document.querySelectorAll(".pillar-stagger-10").forEach(el => el.classList.remove("md:mt-12"));
+
+        footer.className = "grid grid-cols-1 gap-4 text-xs";
+        document.querySelectorAll(".footer-col-4").forEach(el => el.classList.remove("md:col-span-4"));
+        document.querySelectorAll(".footer-col-2").forEach(el => el.classList.remove("md:col-span-2"));
+        document.querySelectorAll(".proj-media").forEach(el => el.classList.remove("md:col-span-8"));
+        document.querySelectorAll(".proj-copy").forEach(el => el.classList.remove("md:col-span-4"));
+        projRows.forEach(r => { r.className = "project-row grid grid-cols-1 gap-4 items-center border rounded-2xl p-4"; });
+      } else {
+        frame.classList.remove("max-w-[390px]", "rounded-[38px]", "border-[6px]");
+        frame.classList.add("max-w-5xl", "rounded-2xl", "border");
+        frame.style.borderColor = "var(--line)";
+        dChrome.classList.remove("hidden");
+        mChrome.classList.add("hidden"); mChrome.classList.remove("flex");
+        mHome.classList.add("hidden"); mHome.classList.remove("flex");
+
+        btnD.style.cssText = "background-color: var(--gold); color: var(--gold-ink);";
+        btnM.style.cssText = "background-color: transparent; color: var(--muted);";
+
+        desktopEls.forEach(el => el.classList.remove("hidden"));
+        mobileEls.forEach(el => { el.classList.add("hidden"); el.classList.remove("flex"); });
+
+        sticky.className = "flex justify-end";
+        legacy.className = "grid grid-cols-1 sm:grid-cols-3 gap-4 border-t pt-7 max-w-3xl mx-auto";
+        pillars.className = "grid grid-cols-2 md:grid-cols-5 gap-4 items-start";
+        document.querySelectorAll(".pillar-stagger-5").forEach(el => el.classList.add("md:mt-6"));
+        document.querySelectorAll(".pillar-stagger-10").forEach(el => el.classList.add("md:mt-12"));
+
+        footer.className = "grid grid-cols-1 md:grid-cols-12 gap-5 text-xs";
+        document.querySelectorAll(".footer-col-4").forEach(el => el.classList.add("md:col-span-4"));
+        document.querySelectorAll(".footer-col-2").forEach(el => el.classList.add("md:col-span-2"));
+        document.querySelectorAll(".proj-media").forEach(el => el.classList.add("md:col-span-8"));
+        document.querySelectorAll(".proj-copy").forEach(el => el.classList.add("md:col-span-4"));
+        projRows.forEach(r => { r.className = "project-row grid grid-cols-1 md:grid-cols-12 gap-5 items-center border rounded-2xl p-4 sm:p-5"; });
+      }
+    }
+
+    function togglePins() {
+      pinsVisible = !pinsVisible;
+      document.querySelectorAll(".hotspot-pin").forEach(el => el.classList.toggle("hidden", !pinsVisible));
+      document.getElementById("btn-pins").textContent = pinsVisible ? "Pins: ON" : "Pins: OFF";
+      if (!pinsVisible) closePin();
+    }
+
+    function openPin(num) {
+      currentPin = num;
+      const spec = pinSpecs[num];
+      document.getElementById("pin-badge").textContent = `SPEC 0${num} / 07`;
+      document.getElementById("pin-title").textContent = spec.title;
+      document.getElementById("pin-body").textContent = spec.body;
+      document.getElementById("pin-drawer").classList.remove("hidden");
+    }
+
+    function stepPin(dir) {
+      let next = currentPin + dir;
+      if (next > 7) next = 1;
+      if (next < 1) next = 7;
+      openPin(next);
+    }
+
+    function closePin() {
+      document.getElementById("pin-drawer").classList.add("hidden");
+    }
+
+    function toggleHeroPlay() {
+      heroPlaying = !heroPlaying;
+      document.getElementById("hero-thirds").classList.toggle("hidden", heroPlaying);
+      document.getElementById("hero-pulse").classList.toggle("hidden", !heroPlaying);
+      document.getElementById("hero-status").textContent = heroPlaying ? "● Hero Video · Autoplay Loop" : "❚❚ Paused · Rule-of-Thirds Grid";
+    }
+
+    function openModal(type, label) {
+      const m = document.getElementById("wire-modal");
+      const k = document.getElementById("modal-kicker");
+      const t = document.getElementById("modal-title");
+      const c = document.getElementById("modal-content");
+
+      if (type === "nav") {
+        k.textContent = "SECTION PREVIEW";
+        t.textContent = label;
+        c.innerHTML = `
+          <p style="color: var(--muted);">Interactive wireframe destination for <strong>${label}</strong> on pebblesbusinessbay.com.</p>
+          <div style="border-color: var(--line); background-color: var(--surface);" class="border border-dashed rounded-xl p-4 space-y-2">
+            <div class="font-mono text-[11px] uppercase" style="color: var(--gold);">Dedicated ${label} Experience</div>
+            <p style="color: var(--muted);">Navigates or scrolls smoothly to the ${label} module with tailored architectural visuals and specifications.</p>
+          </div>
+          <button onclick="closeModal()" style="background-color: var(--gold); color: var(--gold-ink);" class="w-full py-2.5 rounded-full font-mono font-semibold uppercase tracking-wider">Close Preview</button>`;
+      } else if (type === "concierge") {
+        k.textContent = "PRIVATE CONCIERGE";
+        t.textContent = "Schedule a Private Viewing";
+        c.innerHTML = `
+          <p style="color: var(--muted);">Wireframe preview of the HNWI private appointment flow.</p>
+          <div class="space-y-2.5 pt-1">
+            <div style="border-color: var(--line); background-color: var(--surface);" class="border rounded-lg px-3 py-2 font-mono">Full Name</div>
+            <div style="border-color: var(--line); background-color: var(--surface);" class="border rounded-lg px-3 py-2 font-mono">Phone / WhatsApp</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div style="border-color: var(--gold); color: var(--gold);" class="border rounded-lg px-3 py-2 text-center font-mono">Private Site Visit</div>
+              <div style="border-color: var(--line);" class="border rounded-lg px-3 py-2 text-center font-mono">Virtual Walkthrough</div>
+            </div>
+            <button onclick="closeModal()" style="background-color: var(--gold); color: var(--gold-ink);" class="w-full py-2.5 rounded-full font-mono font-semibold uppercase tracking-wider">Confirm Request</button>
+          </div>`;
+      } else if (type === "brochure") {
+        k.textContent = "PRIVATE DOSSIER";
+        t.textContent = "Unlock E-Brochure";
+        c.innerHTML = `
+          <p style="color: var(--muted);">Gated architectural dossier & floor-plate PDF access flow.</p>
+          <div class="space-y-2.5 pt-1">
+            <div style="border-color: var(--line); background-color: var(--surface);" class="border rounded-lg px-3 py-2 font-mono">Mobile / Email for OTP</div>
+            <button onclick="closeModal()" style="background-color: var(--gold); color: var(--gold-ink);" class="w-full py-2.5 rounded-full font-mono font-semibold uppercase tracking-wider">Send Access Link</button>
+          </div>`;
+      } else if (type === "menu") {
+        k.textContent = "MOBILE NAVIGATION";
+        t.textContent = "Editorial Index";
+        const items = [
+          { name: "Location", action: "openModal('nav','Location')" },
+          { name: "Building Plan", action: "openModal('nav','Building Plan')" },
+          { name: "360 Experience", action: "openModal('nav','360 Experience')" },
+          { name: "Resources", action: "openModal('nav','Resources')" },
+          { name: "Developer", action: "openModal('nav','Developer')" },
+          { name: "E-Brochure", action: "openModal('brochure')" },
+          { name: "Contact", action: "openModal('concierge')" }
+        ];
+        c.innerHTML = `<div class="space-y-1.5 pt-1 font-mono uppercase">` +
+          items.map((item, idx) => `<button onclick="${item.action}" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 text-left hover:opacity-80"><span>0${idx+1} · ${item.name}</span><span style="color: var(--gold);">→</span></button>`).join("") +
+          `</div>`;
+      } else {
+        k.textContent = "QUICK ACTION";
+        t.textContent = type === "whatsapp" ? "WhatsApp Concierge" : "Share Pebbles Business Bay";
+        c.innerHTML = `<p style="color: var(--muted);">Triggers native ${type === "whatsapp" ? "WhatsApp direct chat" : "Web Share API / Copy Link"} for https://pebblesbusinessbay.com/.</p>`;
+      }
+      m.classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("wire-modal").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>
+

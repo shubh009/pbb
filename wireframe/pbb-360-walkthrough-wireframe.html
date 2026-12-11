@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PBB · 360° Connected Walkthrough Wireframe</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root,
+    [data-theme="ivory"] {
+      --bg: #FAF7F2;
+      --surface: #F2ECE1;
+      --ink: #1A1816;
+      --muted: #6E655A;
+      --line: #D7CCB9;
+      --gold: #B08948;
+      --gold-soft: rgba(176, 137, 72, 0.14);
+      --gold-ink: #FAF7F2;
+      --bezel: #262320;
+    }
+
+    [data-theme="midnight"] {
+      --bg: #0B1016;
+      --surface: #121923;
+      --ink: #F3EFE6;
+      --muted: #98A2B3;
+      --line: #273244;
+      --gold: #D4B47A;
+      --gold-soft: rgba(212, 180, 122, 0.16);
+      --gold-ink: #0B1016;
+      --bezel: #1F2937;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-serif-lux {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .draft-grid {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, var(--gold-soft) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--gold-soft) 1px, transparent 1px);
+    }
+
+    /* Curved equirectangular wireframe grid */
+    .pano-grid {
+      background-image:
+        repeating-linear-gradient(90deg, var(--gold-soft) 0 1px, transparent 1px 64px),
+        repeating-linear-gradient(0deg, var(--gold-soft) 0 1px, transparent 1px 48px);
+      transition: background-position 0.18s ease-out, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.75; }
+      75% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pulseRing 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+  </style>
+</head>
+<body data-theme="ivory" class="antialiased m-0 p-0">
+
+  <!-- Studio Header -->
+  <header style="background-color: var(--surface); border-color: var(--line);" class="sticky top-0 z-50 border-b backdrop-blur px-4 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span style="background-color: var(--gold); color: var(--gold-ink);" class="px-2.5 py-0.5 rounded text-[11px] font-mono font-semibold tracking-widest uppercase">
+          PBB · 360°
+        </span>
+        <span class="font-serif-lux text-sm sm:text-base tracking-wide">Connected Walkthrough Wireframe</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div style="border-color: var(--line); background-color: var(--bg);" class="inline-flex rounded-lg border p-0.5 text-xs">
+          <button id="theme-ivory" onclick="setTheme('ivory')" style="background-color: var(--gold); color: var(--gold-ink);" class="px-2.5 py-1 rounded-md font-medium">Atelier Ivory</button>
+          <button id="theme-midnight" onclick="setTheme('midnight')" style="color: var(--muted);" class="px-2.5 py-1 rounded-md font-medium">Midnight Blueprint</button>
+        </div>
+
+        <div style="border-color: var(--line); background-color: var(--bg);" class="inline-flex rounded-lg border p-0.5 text-xs">
+          <button id="btn-desktop" onclick="setViewport('desktop')" style="background-color: var(--gold); color: var(--gold-ink);" class="px-2.5 py-1 rounded-md font-medium">Desktop (1280px)</button>
+          <button id="btn-mobile" onclick="setViewport('mobile')" style="color: var(--muted);" class="px-2.5 py-1 rounded-md font-medium">Mobile (375px)</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="draft-grid min-h-screen py-6 px-3 sm:px-6">
+    <div id="canvas-frame" style="background-color: var(--bg); border-color: var(--line);" class="mx-auto transition-all duration-300 max-w-5xl rounded-2xl border shadow-xl overflow-hidden relative">
+
+      <!-- Desktop Chrome -->
+      <div id="desktop-chrome" style="background-color: var(--surface); border-color: var(--line); color: var(--muted);" class="flex items-center justify-between px-4 py-2 border-b text-xs">
+        <div class="flex items-center gap-1.5">
+          <span style="border-color: var(--line);" class="w-2.5 h-2.5 rounded-full border"></span>
+          <span style="border-color: var(--line);" class="w-2.5 h-2.5 rounded-full border"></span>
+          <span style="border-color: var(--line);" class="w-2.5 h-2.5 rounded-full border"></span>
+        </div>
+        <div style="border-color: var(--line); background-color: var(--bg);" class="px-4 py-0.5 rounded-full border font-mono text-[11px]">
+          https://pebblesbusinessbay.com/360-experience/
+        </div>
+        <span class="font-mono text-[11px]">1280px</span>
+      </div>
+
+      <!-- Mobile Dynamic Island Bezel -->
+      <div id="mobile-chrome" style="background-color: var(--surface); border-color: var(--line);" class="hidden flex-col items-center pt-2.5 pb-2 border-b">
+        <div style="background-color: var(--bezel);" class="w-24 h-5 rounded-full flex items-center justify-end px-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400/50"></span>
+        </div>
+        <div style="color: var(--muted);" class="mt-1.5 font-mono text-[10px]">pebblesbusinessbay.com/360-experience · 375px</div>
+      </div>
+
+      <!-- Unified 360° Walkthrough Viewport -->
+      <div id="pano-stage" style="background-color: var(--surface);" class="relative h-[540px] sm:h-[600px] overflow-hidden select-none cursor-grab active:cursor-grabbing">
+
+        <!-- Interactive Equirectangular Wireframe Grid -->
+        <div id="pano-bg" class="pano-grid absolute inset-0 flex items-center justify-center">
+          <!-- Horizon & Center Architectural Wireframe -->
+          <div style="border-color: var(--line);" class="w-full h-px border-t border-dashed opacity-70"></div>
+          <div id="scene-wire-label" style="border-color: var(--line); background-color: var(--bg);" class="absolute px-5 py-2.5 rounded-xl border text-center pointer-events-none">
+            <div style="color: var(--gold);" class="text-[10px] font-mono uppercase tracking-[0.28em]" id="scene-code">NODE 01 / 04</div>
+            <div class="font-serif-lux text-lg sm:text-xl mt-0.5" id="scene-title">Entrance Plaza (360°)</div>
+            <div style="color: var(--muted);" class="text-[11px] font-mono mt-1">Drag stage horizontally or use Pan Controls to rotate FOV</div>
+          </div>
+        </div>
+
+        <!-- TOP HUD: Scene Breadcrumb + Reality Controls -->
+        <div class="absolute top-3 inset-x-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+          <div style="background-color: var(--bg); border-color: var(--line);" class="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-full border shadow-sm text-xs">
+            <span style="color: var(--gold);" class="font-mono font-semibold" id="hud-node">01</span>
+            <span class="font-serif-lux" id="hud-name">Entrance_360</span>
+            <span style="color: var(--muted);" class="font-mono text-[11px]" id="hud-deg">· 0°</span>
+          </div>
+
+          <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+            <button id="btn-tour" onclick="toggleGuidedTour()" style="background-color: var(--gold); color: var(--gold-ink);" class="px-3 py-1.5 rounded-full font-semibold flex items-center gap-1.5 shadow-sm hover:opacity-90">
+              <span>▶</span><span id="tour-label">Guided Tour</span>
+            </button>
+            <button id="btn-gyro" onclick="toggleGyro()" style="background-color: var(--bg); border-color: var(--line);" class="px-2.5 py-1.5 rounded-full border shadow-sm hover:opacity-80">
+              Gyro: OFF
+            </button>
+            <button id="btn-audio" onclick="toggleAudio()" style="background-color: var(--bg); border-color: var(--line);" class="px-2.5 py-1.5 rounded-full border shadow-sm hover:opacity-80">
+              Audio: Muted
+            </button>
+          </div>
+        </div>
+
+        <!-- IN-SCENE ARCHITECTURAL HOTSPOT PINS (Feature #3) -->
+        <div id="scene-pins" class="absolute inset-0 z-10 pointer-events-none"></div>
+
+        <!-- 3D FLOOR NAVIGATION ARROWS (Feature #1: Connected Walkthrough) -->
+        <div id="floor-arrows" class="absolute bottom-24 inset-x-4 z-20 flex flex-wrap items-center justify-center gap-3 pointer-events-none"></div>
+
+        <!-- BOTTOM-LEFT: Pan Controls + Direct Scene Switcher -->
+        <div class="absolute bottom-3 left-3 z-20 flex flex-col gap-2 max-w-[65%]">
+          <div class="flex items-center gap-1.5 text-xs font-mono">
+            <button onclick="panView(-35)" style="background-color: var(--bg); border-color: var(--line);" class="px-2.5 py-1 rounded-lg border shadow-sm hover:opacity-80">← Pan</button>
+            <button onclick="panView(35)" style="background-color: var(--bg); border-color: var(--line);" class="px-2.5 py-1 rounded-lg border shadow-sm hover:opacity-80">Pan →</button>
+          </div>
+          <div style="background-color: var(--bg); border-color: var(--line);" class="flex items-center gap-1 p-1 rounded-xl border shadow-sm overflow-x-auto text-[11px] font-mono">
+            <button onclick="goToScene(0)" id="tab-0" class="scene-tab px-2.5 py-1 rounded-lg whitespace-nowrap">01 Entrance</button>
+            <button onclick="goToScene(1)" id="tab-1" class="scene-tab px-2.5 py-1 rounded-lg whitespace-nowrap">02 Food Court</button>
+            <button onclick="goToScene(2)" id="tab-2" class="scene-tab px-2.5 py-1 rounded-lg whitespace-nowrap">03 Office Core</button>
+            <button onclick="goToScene(3)" id="tab-3" class="scene-tab px-2.5 py-1 rounded-lg whitespace-nowrap">04 Office</button>
+          </div>
+        </div>
+
+        <!-- BOTTOM-RIGHT: Live Mini-Map + FOV Compass Radar (Feature #2) -->
+        <div id="minimap-box" style="background-color: var(--bg); border-color: var(--gold);" class="absolute bottom-3 right-3 z-20 w-40 sm:w-48 rounded-xl border p-2.5 shadow-lg">
+          <div class="flex items-center justify-between text-[10px] font-mono mb-1.5">
+            <span style="color: var(--gold);" class="uppercase tracking-wider font-semibold">Floor Radar</span>
+            <span style="color: var(--muted);" id="radar-angle">0°</span>
+          </div>
+          <svg viewBox="0 0 180 90" class="w-full h-20">
+            <!-- Architectural Floor Outline -->
+            <rect x="8" y="8" width="164" height="74" rx="8" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 3" />
+            <!-- Connection Paths -->
+            <polyline points="32,62 72,32 114,56 148,28" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.7" />
+            <!-- Live FOV Cone -->
+            <g id="fov-cone" transform="translate(32,62) rotate(0)">
+              <path d="M0,0 L-14,-28 A30,30 0 0,1 14,-28 Z" fill="var(--gold)" opacity="0.28" />
+            </g>
+            <!-- 4 Interactive Nodes -->
+            <g onclick="goToScene(0)" class="cursor-pointer"><circle id="node-0" cx="32" cy="62" r="5" fill="var(--gold)" /><text x="24" y="77" font-size="7" fill="var(--muted)" font-family="monospace">ENT</text></g>
+            <g onclick="goToScene(1)" class="cursor-pointer"><circle id="node-1" cx="72" cy="32" r="4" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.5" /><text x="62" y="22" font-size="7" fill="var(--muted)" font-family="monospace">FOOD</text></g>
+            <g onclick="goToScene(2)" class="cursor-pointer"><circle id="node-2" cx="114" cy="56" r="4" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.5" /><text x="104" y="72" font-size="7" fill="var(--muted)" font-family="monospace">CORE</text></g>
+            <g onclick="goToScene(3)" class="cursor-pointer"><circle id="node-3" cx="148" cy="28" r="4" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.5" /><text x="139" y="19" font-size="7" fill="var(--muted)" font-family="monospace">OFC</text></g>
+          </svg>
+        </div>
+
+        <!-- Guided Tour Caption Toast -->
+        <div id="tour-caption" class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-30 px-4 py-2 rounded-full border shadow-md text-xs font-serif-lux" style="background-color: var(--bg); border-color: var(--gold);">
+          Walking to next space...
+        </div>
+      </div>
+
+      <!-- Mobile Bottom Home Bar -->
+      <div id="mobile-home-bar" style="background-color: var(--surface); border-color: var(--line);" class="hidden justify-center py-2 border-t">
+        <span style="background-color: var(--muted);" class="w-28 h-1 rounded-full opacity-50"></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- In-Scene Hotspot Detail Modal -->
+  <div id="hotspot-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+    <div style="background-color: var(--bg); border-color: var(--gold);" class="max-w-sm w-full rounded-2xl border p-5 shadow-2xl space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span style="color: var(--gold);" class="text-[10px] font-mono uppercase tracking-[0.25em]">ARCHITECTURAL DETAIL</span>
+          <h3 id="hs-title" class="font-serif-lux text-lg mt-0.5">Hotspot</h3>
+        </div>
+        <button onclick="closeHotspot()" style="border-color: var(--line);" class="w-7 h-7 rounded-full border text-xs">✕</button>
+      </div>
+      <p id="hs-desc" style="color: var(--muted);" class="text-xs leading-relaxed"></p>
+      <div id="hs-cta" class="pt-1"></div>
+    </div>
+  </div>
+
+  <script>
+    const scenes = [
+      {
+        code: "NODE 01 / 04",
+        name: "Entrance_360",
+        title: "Entrance Plaza (360°)",
+        audio: "Ambient: Arrival Breeze",
+        coords: [32, 62],
+        arrows: [
+          { label: "Step Inside to Food Court →", target: 1 },
+          { label: "Head to Office Core →", target: 2 }
+        ],
+        pins: [
+          { x: "26%", y: "42%", title: "Double-Height Arrival Drop-off", desc: "Grand landscaped arrival court designed for VIP drop-offs and seamless pedestrian flow." },
+          { x: "72%", y: "34%", title: "Acoustic Glass Facade", desc: "High-performance double-glazed curtain wall for thermal efficiency and sound insulation." }
+        ]
+      },
+      {
+        code: "NODE 02 / 04",
+        name: "Food-Court_360",
+        title: "Food Court & Retail Atrium (360°)",
+        audio: "Ambient: Soft Lounge",
+        coords: [72, 32],
+        arrows: [
+          { label: "← Back to Entrance", target: 0 },
+          { label: "Enter Office Core →", target: 2 }
+        ],
+        pins: [
+          { x: "32%", y: "46%", title: "Curated F&B Plaza", desc: "High-footfall dining & coffee zone supporting corporate tenants and visitors." },
+          { x: "66%", y: "36%", title: "Daylight Atrium", desc: "Natural skylight geometry bringing open daylight deep into the retail concourse." }
+        ]
+      },
+      {
+        code: "NODE 03 / 04",
+        name: "Office-core_360",
+        title: "Tower Lift Lobby & Core (360°)",
+        audio: "Ambient: Stone Lobby Calm",
+        coords: [114, 56],
+        arrows: [
+          { label: "← Food Court", target: 1 },
+          { label: "Step Into Office Suite →", target: 3 }
+        ],
+        pins: [
+          { x: "35%", y: "40%", title: "Destination-Control Elevators", desc: "High-speed elevator bank engineered for minimal peak-hour wait times." },
+          { x: "64%", y: "50%", title: "Natural Stone Cladding", desc: "Minimalist lobby finishes with warm architectural cove lighting." }
+        ]
+      },
+      {
+        code: "NODE 04 / 04",
+        name: "Office_360",
+        title: "Commercial Office Suite (360°)",
+        audio: "Ambient: Acoustic Quiet",
+        coords: [148, 28],
+        arrows: [
+          { label: "← Back to Office Core", target: 2 }
+        ],
+        pins: [
+          { x: "28%", y: "38%", title: "Column-Free Floor Plate", desc: "Flexible Grade-A commercial layout maximizing usable workspace efficiency." },
+          { x: "70%", y: "44%", title: "Floor-to-Ceiling Daylight", desc: "Panoramic glazing offering uninterrupted city vistas and natural light.", cta: true }
+        ]
+      }
+    ];
+
+    let currentScene = 0;
+    let panDeg = 0;
+    let dragging = false;
+    let startX = 0;
+    let tourTimer = null;
+    let gyroOn = false;
+    let audioOn = false;
+
+    function renderScene(withTransition = false) {
+      const s = scenes[currentScene];
+      const bg = document.getElementById("pano-bg");
+
+      if (withTransition) {
+        bg.style.transform = "scale(1.08)";
+        bg.style.opacity = "0.35";
+        setTimeout(() => {
+          bg.style.transform = "scale(1)";
+          bg.style.opacity = "1";
+        }, 220);
+      }
+
+      document.getElementById("scene-code").textContent = s.code;
+      document.getElementById("scene-title").textContent = s.title;
+      document.getElementById("hud-node").textContent = `0${currentScene + 1}`;
+      document.getElementById("hud-name").textContent = s.name;
+
+      // Tabs highlight
+      document.querySelectorAll(".scene-tab").forEach((el, idx) => {
+        if (idx === currentScene) {
+          el.style.cssText = "background-color: var(--gold); color: var(--gold-ink); font-weight: 600;";
+        } else {
+          el.style.cssText = "background-color: transparent; color: var(--muted);";
+        }
+      });
+
+      // Floor Navigation Arrows
+      document.getElementById("floor-arrows").innerHTML = s.arrows.map(a => `
+        <button onclick="goToScene(${a.target})" style="background-color: var(--bg); border-color: var(--gold); color: var(--ink);" class="pointer-events-auto px-3.5 py-1.5 rounded-full border text-xs font-mono shadow-md hover:scale-105 transition-transform flex items-center gap-1.5">
+          <span style="color: var(--gold);">◎</span>
+          <span>${a.label}</span>
+        </button>
+      `).join("");
+
+      // In-scene Architectural Pins (with pushpin SVG)
+      document.getElementById("scene-pins").innerHTML = s.pins.map((p, idx) => `
+        <button onclick="openHotspot(${idx})" style="left: ${p.x}; top: ${p.y}; background-color: var(--gold); color: var(--gold-ink);" class="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform" title="${p.title}">
+          <span style="border: 1px solid var(--gold);" class="pulse-ring absolute inset-0 rounded-full"></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(35deg);"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
+      `).join("");
+
+      // Update Mini-Map Nodes & FOV Cone
+      scenes.forEach((sc, idx) => {
+        const node = document.getElementById(`node-${idx}`);
+        node.setAttribute("r", idx === currentScene ? "5.5" : "4");
+        node.setAttribute("fill", idx === currentScene ? "var(--gold)" : "var(--surface)");
+      });
+      updateRadar();
+    }
+
+    function updateRadar() {
+      const deg = ((panDeg % 360) + 360) % 360;
+      const [cx, cy] = scenes[currentScene].coords;
+      document.getElementById("fov-cone").setAttribute("transform", `translate(${cx},${cy}) rotate(${deg})`);
+      document.getElementById("radar-angle").textContent = `${Math.round(deg)}°`;
+      document.getElementById("hud-deg").textContent = `· ${Math.round(deg)}°`;
+      document.getElementById("pano-bg").style.backgroundPosition = `${-panDeg * 2}px 0px`;
+    }
+
+    function panView(delta) {
+      panDeg += delta;
+      updateRadar();
+    }
+
+    function goToScene(idx) {
+      if (idx === currentScene) return;
+      currentScene = idx;
+      renderScene(true);
+    }
+
+    function openHotspot(idx) {
+      const pin = scenes[currentScene].pins[idx];
+      document.getElementById("hs-title").textContent = pin.title;
+      document.getElementById("hs-desc").textContent = pin.desc;
+      document.getElementById("hs-cta").innerHTML = pin.cta
+        ? `<button onclick="closeHotspot()" style="background-color: var(--gold); color: var(--gold-ink);" class="w-full py-2 rounded-full text-xs font-mono font-semibold uppercase tracking-wider">Book Viewing for This Space</button>`
+        : "";
+      document.getElementById("hotspot-modal").classList.remove("hidden");
+    }
+
+    function closeHotspot() {
+      document.getElementById("hotspot-modal").classList.add("hidden");
+    }
+
+    function toggleGuidedTour() {
+      const lbl = document.getElementById("tour-label");
+      const toast = document.getElementById("tour-caption");
+      if (tourTimer) {
+        clearInterval(tourTimer);
+        tourTimer = null;
+        lbl.textContent = "Guided Tour";
+        toast.classList.add("hidden");
+        return;
+      }
+      lbl.textContent = "Stop Tour";
+      toast.classList.remove("hidden");
+      toast.textContent = `Guided Tour: ${scenes[currentScene].title}`;
+      tourTimer = setInterval(() => {
+        panView(45);
+        if (Math.abs(panDeg % 180) < 45) {
+          currentScene = (currentScene + 1) % scenes.length;
+          renderScene(true);
+          toast.textContent = `Guided Tour: ${scenes[currentScene].title}`;
+        }
+      }, 1500);
+    }
+
+    function toggleGyro() {
+      gyroOn = !gyroOn;
+      document.getElementById("btn-gyro").textContent = gyroOn ? "Gyro: ON" : "Gyro: OFF";
+    }
+
+    function toggleAudio() {
+      audioOn = !audioOn;
+      document.getElementById("btn-audio").textContent = audioOn ? scenes[currentScene].audio : "Audio: Muted";
+    }
+
+    // Drag-to-pan simulation
+    const stage = document.getElementById("pano-stage");
+    stage.addEventListener("mousedown", (e) => { dragging = true; startX = e.clientX; });
+    window.addEventListener("mouseup", () => { dragging = false; });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging) return;
+      panView((e.clientX - startX) * 0.45);
+      startX = e.clientX;
+    });
+
+    function setTheme(theme) {
+      document.body.setAttribute("data-theme", theme);
+      const bI = document.getElementById("theme-ivory");
+      const bM = document.getElementById("theme-midnight");
+      if (theme === "ivory") {
+        bI.style.cssText = "background-color: var(--gold); color: var(--gold-ink);";
+        bM.style.cssText = "background-color: transparent; color: var(--muted);";
+      } else {
+        bM.style.cssText = "background-color: var(--gold); color: var(--gold-ink);";
+        bI.style.cssText = "background-color: transparent; color: var(--muted);";
+      }
+    }
+
+    function setViewport(mode) {
+      const frame = document.getElementById("canvas-frame");
+      const dChrome = document.getElementById("desktop-chrome");
+      const mChrome = document.getElementById("mobile-chrome");
+      const mHome = document.getElementById("mobile-home-bar");
+      const btnD = document.getElementById("btn-desktop");
+      const btnM = document.getElementById("btn-mobile");
+      const minimap = document.getElementById("minimap-box");
+
+      if (mode === "mobile") {
+        frame.classList.remove("max-w-5xl", "rounded-2xl", "border");
+        frame.classList.add("max-w-[390px]", "rounded-[38px]", "border-[6px]");
+        frame.style.borderColor = "var(--bezel)";
+        dChrome.classList.add("hidden");
+        mChrome.classList.remove("hidden"); mChrome.classList.add("flex");
+        mHome.classList.remove("hidden"); mHome.classList.add("flex");
+        btnM.style.cssText = "background-color: var(--gold); color: var(--gold-ink);";
+        btnD.style.cssText = "background-color: transparent; color: var(--muted);";
+        minimap.classList.remove("w-40", "sm:w-48");
+        minimap.classList.add("w-28");
+      } else {
+        frame.classList.remove("max-w-[390px]", "rounded-[38px]", "border-[6px]");
+        frame.classList.add("max-w-5xl", "rounded-2xl", "border");
+        frame.style.borderColor = "var(--line)";
+        dChrome.classList.remove("hidden");
+        mChrome.classList.add("hidden"); mChrome.classList.remove("flex");
+        mHome.classList.add("hidden"); mHome.classList.remove("flex");
+        btnD.style.cssText = "background-color: var(--gold); color: var(--gold-ink);";
+        btnM.style.cssText = "background-color: transparent; color: var(--muted);";
+        minimap.classList.remove("w-28");
+        minimap.classList.add("w-40", "sm:w-48");
+      }
+    }
+
+    renderScene(false);
+  </script>
+</body>
+</html>
+
