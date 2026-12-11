@@ -58,33 +58,56 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0, viewport-fit=cover" },
-      { title: "ADC Ludhiana — Townships on Canal Road | ADC Group" },
+      { title: "Pebbles Business Bay — Premium Office Spaces for Lease" },
       {
         name: "description",
         content:
-          "ADC Group builds gated townships and landmarks in Ludhiana — Ananta Enclave, Nivasa, Jansukh and Ananta Street. Trust. Craft. Legacy.",
+          "Premium office spaces for lease that redefine productivity. This project is intended solely for leasing : not applicable for sale.",
       },
-      { name: "author", content: "ADC Group" },
-      { property: "og:title", content: "ADC Ludhiana — Townships on Canal Road | ADC Group" },
+      { name: "author", content: "Pebbles Business Bay" },
+      { property: "og:site_name", content: "Pebbles Business Bay" },
+      { property: "og:title", content: "Pebbles Business Bay — Premium Office Spaces for Lease" },
       {
         property: "og:description",
         content:
-          "ADC Group builds gated townships and landmarks in Ludhiana — Ananta Enclave, Nivasa, Jansukh and Ananta Street. Trust. Craft. Legacy.",
+          "Premium office spaces for lease that redefine productivity. This project is intended solely for leasing : not applicable for sale.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "ADC Ludhiana — Townships on Canal Road | ADC Group" },
-      { name: "twitter:description", content: "ADC Group builds gated townships and landmarks in Ludhiana — Ananta Enclave, Nivasa, Jansukh and Ananta Street. Trust. Craft. Legacy." },
-      { property: "og:image", content: "https://adcbharat.com/brand/adc-logo.png" },
-      { name: "twitter:image", content: "https://adcbharat.com/brand/adc-logo.png" },
-      { property: "og:url", content: "https://adcbharat.com/" },
-      { name: "google-site-verification", content: "Gxf6qetz4HcAP5pt9wOdONj4l1vnlb205aqm3OPQS5w" },
+      { name: "twitter:title", content: "Pebbles Business Bay — Premium Office Spaces for Lease" },
+      {
+        name: "twitter:description",
+        content:
+          "Premium office spaces for lease that redefine productivity. This project is intended solely for leasing : not applicable for sale.",
+      },
+      {
+        property: "og:image",
+        content: "https://pebblesbusinessbay.com/wp-content/uploads/2025/12/PBB_Final-logo_symbol-2-1.png",
+      },
+      {
+        name: "twitter:image",
+        content: "https://pebblesbusinessbay.com/wp-content/uploads/2025/12/PBB_Final-logo_symbol-2-1.png",
+      },
+      { property: "og:url", content: "https://pebblesbusinessbay.com/" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "icon", type: "image/png", href: "/brand/favicon.png", sizes: "256x256" },
-      { rel: "apple-touch-icon", href: "/brand/apple-touch-icon.png" },
+      {
+        rel: "icon",
+        type: "image/png",
+        href: "https://pebblesbusinessbay.com/wp-content/uploads/2025/12/cropped-PBB_Final-logo_symbol-2-1-32x32.png",
+        sizes: "32x32",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        href: "https://pebblesbusinessbay.com/wp-content/uploads/2025/12/cropped-PBB_Final-logo_symbol-2-1-192x192.png",
+        sizes: "192x192",
+      },
+      {
+        rel: "apple-touch-icon",
+        href: "https://pebblesbusinessbay.com/wp-content/uploads/2025/12/cropped-PBB_Final-logo_symbol-2-1-180x180.png",
+      },
       { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/TrajanPro-Regular.woff2", crossOrigin: "anonymous" },
       { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/Satoshi-Regular.woff2", crossOrigin: "anonymous" },
     ],
