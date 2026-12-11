@@ -82,11 +82,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         property: "og:image",
-        content: "https://pebblesbusinessbay.com/wp-content/uploads/2025/12/PBB_Final-logo_symbol-2-1.png",
+        content: "https://pebblesbusinessbay.com/wp-content/uploads/2025/12/cropped-PBB_Final-logo_symbol-2-1-270x270.png",
       },
+      { property: "og:image:width", content: "270" },
+      { property: "og:image:height", content: "270" },
+      { property: "og:image:type", content: "image/png" },
       {
         name: "twitter:image",
-        content: "https://pebblesbusinessbay.com/wp-content/uploads/2025/12/PBB_Final-logo_symbol-2-1.png",
+        content: "https://pebblesbusinessbay.com/wp-content/uploads/2025/12/cropped-PBB_Final-logo_symbol-2-1-270x270.png",
       },
       { property: "og:url", content: "https://pebblesbusinessbay.com/" },
     ],
