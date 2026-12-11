@@ -4,6 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PBB · Luxury Architectural Wireframe v2 — pebblesbusinessbay.com</title>
+  <meta name="description" content="Premium office spaces for lease that redefine productivity. This project is intended solely for leasing : not applicable for sale." />
+  <meta property="og:site_name" content="Pebbles Business Bay" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pebbles Business Bay — Architectural Wireframe" />
+  <meta property="og:description" content="Premium office spaces for lease that redefine productivity. This project is intended solely for leasing : not applicable for sale." />
+  <meta property="og:image" content="https://pebblesbusinessbay.com/wp-content/uploads/2025/12/cropped-PBB_Final-logo_symbol-2-1-270x270.png" />
+  <meta property="og:image:width" content="270" />
+  <meta property="og:image:height" content="270" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:url" content="https://pebblesbusinessbay.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pebbles Business Bay — Architectural Wireframe" />
+  <meta name="twitter:description" content="Premium office spaces for lease that redefine productivity. This project is intended solely for leasing : not applicable for sale." />
+  <meta name="twitter:image" content="https://pebblesbusinessbay.com/wp-content/uploads/2025/12/cropped-PBB_Final-logo_symbol-2-1-270x270.png" />
+  <link rel="icon" type="image/png" href="https://pebblesbusinessbay.com/wp-content/uploads/2025/12/cropped-PBB_Final-logo_symbol-2-1-32x32.png" sizes="32x32" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root,
@@ -149,11 +164,11 @@
           <nav style="color: var(--muted);" class="desktop-only flex items-center gap-3.5 lg:gap-5 text-[11px] uppercase tracking-[0.14em] font-mono overflow-x-auto whitespace-nowrap pr-6">
             <button onclick="openModal('nav', 'Location')" style="color: var(--ink); border-color: var(--gold);" class="border-b pb-0.5 font-semibold uppercase hover:opacity-80">Location</button>
             <button onclick="openModal('nav', 'Building Plan')" class="uppercase hover:opacity-80">Building Plan</button>
-            <button onclick="openModal('nav', '360 Experience')" class="uppercase hover:opacity-80">360 Experience</button>
+            <a href="/wireframe/pbb-360-walkthrough-wireframe.html" class="uppercase hover:opacity-80">360 Experience</a>
             <button onclick="openModal('nav', 'Resources')" class="uppercase hover:opacity-80">Resources</button>
-            <button onclick="openModal('nav', 'Developer')" class="uppercase hover:opacity-80">Developer</button>
+            <a href="/wireframe/pbb-about-wireframe.html" class="uppercase hover:opacity-80">About</a>
             <button onclick="openModal('brochure')" style="color: var(--gold);" class="hover:underline uppercase">E-Brochure</button>
-            <button onclick="openModal('concierge')" class="uppercase hover:opacity-80">Contact</button>
+            <a href="/wireframe/pbb-contact-wireframe.html" class="uppercase hover:opacity-80">Contact</a>
           </nav>
 
           <!-- Mobile Hamburger -->
@@ -418,7 +433,11 @@
             </div>
             <div style="border-color: var(--line); background-color: var(--bg);" class="footer-col-2 md:col-span-2 space-y-1.5 border border-dashed rounded-xl p-4">
               <div class="font-mono text-[11px] font-semibold uppercase tracking-wider">Resources</div>
-              <div style="color: var(--muted);" class="text-[11px]">Developer, Certifications, E-Brochure, Contact</div>
+              <div style="color: var(--muted);" class="flex flex-col gap-1 text-[11px]">
+                <a href="/wireframe/pbb-about-wireframe.html" class="hover:underline">About / Developer</a>
+                <a href="/wireframe/pbb-contact-wireframe.html" class="hover:underline">Contact</a>
+                <button onclick="openModal('brochure')" class="text-left hover:underline">E-Brochure</button>
+              </div>
             </div>
           </div>
           <div style="border-color: var(--line); color: var(--muted);" class="border-t pt-3 flex flex-wrap justify-between gap-2 text-[11px] font-mono">
@@ -682,14 +701,17 @@
         const items = [
           { name: "Location", action: "openModal('nav','Location')" },
           { name: "Building Plan", action: "openModal('nav','Building Plan')" },
-          { name: "360 Experience", action: "openModal('nav','360 Experience')" },
+          { name: "360 Experience", href: "/wireframe/pbb-360-walkthrough-wireframe.html" },
           { name: "Resources", action: "openModal('nav','Resources')" },
-          { name: "Developer", action: "openModal('nav','Developer')" },
+          { name: "About / Developer", href: "/wireframe/pbb-about-wireframe.html" },
           { name: "E-Brochure", action: "openModal('brochure')" },
-          { name: "Contact", action: "openModal('concierge')" }
+          { name: "Contact", href: "/wireframe/pbb-contact-wireframe.html" }
         ];
         c.innerHTML = `<div class="space-y-1.5 pt-1 font-mono uppercase">` +
-          items.map((item, idx) => `<button onclick="${item.action}" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 text-left hover:opacity-80"><span>0${idx+1} · ${item.name}</span><span style="color: var(--gold);">→</span></button>`).join("") +
+          items.map((item, idx) => item.href
+            ? `<a href="${item.href}" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 text-left hover:opacity-80"><span>0${idx+1} · ${item.name}</span><span style="color: var(--gold);">→</span></a>`
+            : `<button onclick="${item.action}" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 text-left hover:opacity-80"><span>0${idx+1} · ${item.name}</span><span style="color: var(--gold);">→</span></button>`
+          ).join("") +
           `</div>`;
       } else {
         k.textContent = "QUICK ACTION";

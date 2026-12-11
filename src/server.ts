@@ -2,12 +2,16 @@ import "./lib/error-capture";
 
 import wireframeV2Html from "../wireframe/pbb-wireframe-v2.html?raw";
 import wireframe360Html from "../wireframe/pbb-360-walkthrough-wireframe.html?raw";
+import wireframeAboutHtml from "../wireframe/pbb-about-wireframe.html?raw";
+import wireframeContactHtml from "../wireframe/pbb-contact-wireframe.html?raw";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
 const WIREFRAMES: Record<string, string> = {
   "pbb-wireframe-v2.html": wireframeV2Html,
   "pbb-360-walkthrough-wireframe.html": wireframe360Html,
+  "pbb-about-wireframe.html": wireframeAboutHtml,
+  "pbb-contact-wireframe.html": wireframeContactHtml,
 };
 
 function tryServeWireframe(request: Request): Response | null {

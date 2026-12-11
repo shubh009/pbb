@@ -37,6 +37,18 @@ const WIREFRAMES = [
     title: "PBB 360° Walkthrough Wireframe",
     description: "Connected 360° walkthrough wireframe.",
   },
+  {
+    slug: "pbb-about-wireframe",
+    file: "pbb-about-wireframe.html",
+    title: "PBB About Wireframe",
+    description: "Developer pedigree, architectural philosophy, and enterprise leasing pillars.",
+  },
+  {
+    slug: "pbb-contact-wireframe",
+    file: "pbb-contact-wireframe.html",
+    title: "PBB Contact Wireframe",
+    description: "Private leasing concierge inquiry form, site gallery details, and map embed.",
+  },
 ] as const;
 
 /** Jump to top (or to the #hash target) on every route change. */
