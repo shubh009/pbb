@@ -156,16 +156,17 @@
         </button>
 
         <div style="border-color: var(--line); background-color: var(--bg);" class="flex items-center justify-between gap-3 border rounded-xl px-4 py-2.5">
-          <div style="border-color: var(--gold); color: var(--ink);" class="shrink-0 px-3 py-1.5 border border-dashed rounded text-xs font-serif-lux tracking-wider font-semibold">
+          <a href="/" target="_top" style="border-color: var(--gold); color: var(--ink);" class="shrink-0 px-3 py-1.5 border border-dashed rounded text-xs font-serif-lux tracking-wider font-semibold hover:opacity-80">
             PBB_Final-logo
-          </div>
+          </a>
 
-          <!-- Desktop 7-item straight clickable menu -->
+          <!-- Desktop straight clickable menu -->
           <nav style="color: var(--muted);" class="desktop-only flex items-center gap-3.5 lg:gap-5 text-[11px] uppercase tracking-[0.14em] font-mono overflow-x-auto whitespace-nowrap pr-6">
-            <button onclick="openModal('nav', 'Location')" style="color: var(--ink); border-color: var(--gold);" class="border-b pb-0.5 font-semibold uppercase hover:opacity-80">Location</button>
+            <a href="/wireframe/pbb-wireframe-v2.html" style="color: var(--ink); border-color: var(--gold);" class="border-b pb-0.5 font-semibold uppercase hover:opacity-80">Home</a>
+            <a href="/wireframe/pbb-location-wireframe.html" class="uppercase hover:opacity-80">Location</a>
             <button onclick="openModal('nav', 'Building Plan')" class="uppercase hover:opacity-80">Building Plan</button>
             <a href="/wireframe/pbb-360-walkthrough-wireframe.html" class="uppercase hover:opacity-80">360 Experience</a>
-            <button onclick="openModal('nav', 'Resources')" class="uppercase hover:opacity-80">Resources</button>
+            <!-- <button onclick="openModal('nav', 'Resources')" class="uppercase hover:opacity-80">Resources</button> -->
             <a href="/wireframe/pbb-about-wireframe.html" class="uppercase hover:opacity-80">About</a>
             <button onclick="openModal('brochure')" style="color: var(--gold);" class="hover:underline uppercase">E-Brochure</button>
             <a href="/wireframe/pbb-contact-wireframe.html" class="uppercase hover:opacity-80">Contact</a>
@@ -699,10 +700,11 @@
         k.textContent = "MOBILE NAVIGATION";
         t.textContent = "Editorial Index";
         const items = [
-          { name: "Location", action: "openModal('nav','Location')" },
+          { name: "Home", href: "/wireframe/pbb-wireframe-v2.html" },
+          { name: "Location", href: "/wireframe/pbb-location-wireframe.html" },
           { name: "Building Plan", action: "openModal('nav','Building Plan')" },
           { name: "360 Experience", href: "/wireframe/pbb-360-walkthrough-wireframe.html" },
-          { name: "Resources", action: "openModal('nav','Resources')" },
+          // { name: "Resources", action: "openModal('nav','Resources')" },
           { name: "About / Developer", href: "/wireframe/pbb-about-wireframe.html" },
           { name: "E-Brochure", action: "openModal('brochure')" },
           { name: "Contact", href: "/wireframe/pbb-contact-wireframe.html" }

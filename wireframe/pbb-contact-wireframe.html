@@ -143,15 +143,16 @@
         </button>
 
         <div style="border-color: var(--line); background-color: var(--bg);" class="flex items-center justify-between gap-3 border rounded-xl px-4 py-2.5">
-          <a href="/wireframe/pbb-wireframe-v2.html" style="border-color: var(--gold); color: var(--ink);" class="shrink-0 px-3 py-1.5 border border-dashed rounded text-xs font-serif-lux tracking-wider font-semibold hover:opacity-80">
+          <a href="/" target="_top" style="border-color: var(--gold); color: var(--ink);" class="shrink-0 px-3 py-1.5 border border-dashed rounded text-xs font-serif-lux tracking-wider font-semibold hover:opacity-80">
             PBB_Final-logo
           </a>
 
           <nav style="color: var(--muted);" class="desktop-only flex items-center gap-3.5 lg:gap-5 text-[11px] uppercase tracking-[0.14em] font-mono overflow-x-auto whitespace-nowrap pr-6">
-            <a href="/wireframe/pbb-wireframe-v2.html#sec-projects" class="uppercase hover:opacity-80">Location</a>
+            <a href="/wireframe/pbb-wireframe-v2.html" class="uppercase hover:opacity-80">Home</a>
+            <a href="/wireframe/pbb-location-wireframe.html" class="uppercase hover:opacity-80">Location</a>
             <a href="/wireframe/pbb-wireframe-v2.html#sec-pillars" class="uppercase hover:opacity-80">Building Plan</a>
             <a href="/wireframe/pbb-360-walkthrough-wireframe.html" class="uppercase hover:opacity-80">360 Experience</a>
-            <a href="/wireframe/pbb-wireframe-v2.html#sec-legacy" class="uppercase hover:opacity-80">Resources</a>
+            <!-- <a href="/wireframe/pbb-wireframe-v2.html#sec-legacy" class="uppercase hover:opacity-80">Resources</a> -->
             <a href="/wireframe/pbb-about-wireframe.html" class="uppercase hover:opacity-80">About</a>
             <button onclick="openModal('brochure')" style="color: var(--gold);" class="hover:underline uppercase">E-Brochure</button>
             <a href="/wireframe/pbb-contact-wireframe.html" style="color: var(--ink); border-color: var(--gold);" class="border-b pb-0.5 font-semibold uppercase hover:opacity-80">Contact</a>
@@ -509,10 +510,11 @@
         t.textContent = "Editorial Index";
         c.innerHTML = `
           <div class="space-y-1.5 pt-1 font-mono uppercase">
-            <a href="/wireframe/pbb-wireframe-v2.html#sec-projects" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 hover:opacity-80"><span>01 · Location</span><span style="color: var(--gold);">→</span></a>
-            <a href="/wireframe/pbb-wireframe-v2.html#sec-pillars" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 hover:opacity-80"><span>02 · Building Plan</span><span style="color: var(--gold);">→</span></a>
-            <a href="/wireframe/pbb-360-walkthrough-wireframe.html" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 hover:opacity-80"><span>03 · 360 Experience</span><span style="color: var(--gold);">→</span></a>
-            <a href="/wireframe/pbb-wireframe-v2.html#sec-legacy" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 hover:opacity-80"><span>04 · Resources</span><span style="color: var(--gold);">→</span></a>
+            <a href="/wireframe/pbb-wireframe-v2.html" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 hover:opacity-80"><span>01 · Home</span><span style="color: var(--gold);">→</span></a>
+            <a href="/wireframe/pbb-location-wireframe.html" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 hover:opacity-80"><span>02 · Location</span><span style="color: var(--gold);">→</span></a>
+            <a href="/wireframe/pbb-wireframe-v2.html#sec-pillars" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 hover:opacity-80"><span>03 · Building Plan</span><span style="color: var(--gold);">→</span></a>
+            <a href="/wireframe/pbb-360-walkthrough-wireframe.html" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 hover:opacity-80"><span>04 · 360 Experience</span><span style="color: var(--gold);">→</span></a>
+            <!-- <a href="/wireframe/pbb-wireframe-v2.html#sec-legacy" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 hover:opacity-80"><span>Resources</span><span style="color: var(--gold);">→</span></a> -->
             <a href="/wireframe/pbb-about-wireframe.html" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 hover:opacity-80"><span>05 · About</span><span style="color: var(--gold);">→</span></a>
             <button onclick="openModal('brochure')" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 text-left hover:opacity-80"><span>06 · E-Brochure</span><span style="color: var(--gold);">→</span></button>
             <a href="/wireframe/pbb-contact-wireframe.html" style="border-color: var(--line);" class="w-full flex justify-between items-center border-b pb-2 pt-1 hover:opacity-80"><span>07 · Contact</span><span style="color: var(--gold);">→</span></a>

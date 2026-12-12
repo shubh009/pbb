@@ -44,6 +44,12 @@ const WIREFRAMES = [
     description: "Developer pedigree, architectural philosophy, and enterprise leasing pillars.",
   },
   {
+    slug: "pbb-location-wireframe",
+    file: "pbb-location-wireframe.html",
+    title: "PBB 3D Location Wireframe",
+    description: "Interactive 3D isometric corridor map, landmark filters, and commute connectivity.",
+  },
+  {
     slug: "pbb-contact-wireframe",
     file: "pbb-contact-wireframe.html",
     title: "PBB Contact Wireframe",
