@@ -5,6 +5,7 @@ import wireframe360Html from "../wireframe/pbb-360-walkthrough-wireframe.html?ra
 import wireframeAboutHtml from "../wireframe/pbb-about-wireframe.html?raw";
 import wireframeContactHtml from "../wireframe/pbb-contact-wireframe.html?raw";
 import wireframeLocationHtml from "../wireframe/pbb-location-wireframe.html?raw";
+import wireframeBuildingPlanHtml from "../wireframe/pbb-building-plan-wireframe.html?raw";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
@@ -14,6 +15,7 @@ const WIREFRAMES: Record<string, string> = {
   "pbb-about-wireframe.html": wireframeAboutHtml,
   "pbb-contact-wireframe.html": wireframeContactHtml,
   "pbb-location-wireframe.html": wireframeLocationHtml,
+  "pbb-building-plan-wireframe.html": wireframeBuildingPlanHtml,
 };
 
 function tryServeWireframe(request: Request): Response | null {

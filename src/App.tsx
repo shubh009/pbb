@@ -47,7 +47,13 @@ const WIREFRAMES = [
     slug: "pbb-location-wireframe",
     file: "pbb-location-wireframe.html",
     title: "PBB 3D Location Wireframe",
-    description: "Interactive 3D isometric corridor map, landmark filters, and commute connectivity.",
+    description: "Interactive corridor map, landmark filters, and commute connectivity.",
+  },
+  {
+    slug: "pbb-building-plan-wireframe",
+    file: "pbb-building-plan-wireframe.html",
+    title: "PBB Building Plan Wireframe",
+    description: "Interactive tower stack, 31,682 Sq. Ft. floor-plate blueprint, 21 lifts & robotic parking specs.",
   },
   {
     slug: "pbb-contact-wireframe",
