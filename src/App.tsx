@@ -6,6 +6,7 @@ import { PbbShell } from "@/components/pbb/PbbShell";
 import PbbHome from "@/pages/pbb/PbbHome";
 import PbbAbout from "@/pages/pbb/PbbAbout";
 import PbbBuildingPlan from "@/pages/pbb/PbbBuildingPlan";
+import PbbLocation from "@/pages/pbb/PbbLocation";
 import PbbWalkthrough360 from "@/pages/pbb/PbbWalkthrough360";
 import PbbComingSoon from "@/pages/pbb/PbbComingSoon";
 
@@ -207,11 +208,7 @@ function ActiveRoutes() {
         path="/location"
         element={
           <PbbRoute>
-            <PbbComingSoon
-              title="Location & Connectivity"
-              wireframeSlug="pbb-location-wireframe"
-              description="Interactive corridor map, landmark filters, and commute connectivity will be converted next."
-            />
+            <PbbLocation />
           </PbbRoute>
         }
       />

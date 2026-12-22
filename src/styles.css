@@ -463,6 +463,25 @@
   animation: pbbFloorArrowRipple 1.45s cubic-bezier(0.16, 1, 0.3, 1) infinite !important;
 }
 
+/* Leaflet map theme adaptation */
+[data-pbb-theme="ivory"] .pbb-leaflet-wrap .leaflet-tile-pane {
+  filter: sepia(14%) saturate(82%) brightness(98%);
+}
+
+[data-pbb-theme="midnight"] .pbb-leaflet-wrap .leaflet-tile-pane {
+  filter: invert(92%) hue-rotate(180deg) brightness(92%) contrast(92%);
+}
+
+.pbb-leaflet-wrap .leaflet-control-attribution {
+  font-size: 9px;
+  background: color-mix(in srgb, var(--pbb-surface) 85%, transparent);
+  color: var(--pbb-muted);
+}
+
+.pbb-leaflet-wrap .leaflet-control-attribution a {
+  color: var(--pbb-gold);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
