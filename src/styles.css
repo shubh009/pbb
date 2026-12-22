@@ -15,6 +15,7 @@
   font-style: normal;
   font-display: swap;
 }
+/* Satoshi font paused (do not remove)
 @font-face {
   font-family: "Satoshi";
   src: url("/fonts/Satoshi-Light.woff2") format("woff2");
@@ -43,6 +44,7 @@
   font-style: normal;
   font-display: swap;
 }
+*/
 @font-face {
   font-family: "Inter";
   src: url("/fonts/inter-v20-latin-300.woff2") format("woff2");
@@ -110,9 +112,14 @@
 
 @theme inline {
   --font-display: "Trajan Pro", Trajan, Georgia, serif;
-  --font-body: "Satoshi", "Inter", system-ui, sans-serif;
-  --font-ui: "Inter", system-ui, sans-serif;
-  --font-sans: "Satoshi", "Inter", system-ui, sans-serif;
+  /* --font-body: "Satoshi", "Inter", system-ui, sans-serif; */
+  /* --font-body: "Inter", system-ui, sans-serif; */
+  --font-body: "Inter", sans-serif;
+  /* --font-ui: "Inter", system-ui, sans-serif; */
+  --font-ui: "Inter", sans-serif;
+  /* --font-sans: "Satoshi", "Inter", system-ui, sans-serif; */
+  /* --font-sans: "Inter", system-ui, sans-serif; */
+  --font-sans: "Inter", sans-serif;
 
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
@@ -318,6 +325,38 @@
 }
 
 .split-parent .split-line { overflow: hidden; }
+
+/* Pebbles Business Bay (PBB) Dual-Theme Tokens */
+[data-pbb-theme="ivory"] {
+  --pbb-bg: #FAF7F2;
+  --pbb-surface: #F2ECE1;
+  --pbb-surface-alt: #EAE2D3;
+  --pbb-ink: #1A1816;
+  --pbb-muted: #6E655A;
+  --pbb-line: #D7CCB9;
+  --pbb-gold: #B08948;
+  --pbb-gold-soft: rgba(176, 137, 72, 0.12);
+  --pbb-gold-ink: #FAF7F2;
+}
+
+[data-pbb-theme="midnight"] {
+  --pbb-bg: #0B1016;
+  --pbb-surface: #121923;
+  --pbb-surface-alt: #18212E;
+  --pbb-ink: #F3EFE6;
+  --pbb-muted: #98A2B3;
+  --pbb-line: #273244;
+  --pbb-gold: #D4B47A;
+  --pbb-gold-soft: rgba(212, 180, 122, 0.14);
+  --pbb-gold-ink: #0B1016;
+}
+
+.pbb-draft-grid {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, var(--pbb-gold-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pbb-gold-soft) 1px, transparent 1px);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

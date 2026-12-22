@@ -1,6 +1,10 @@
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
+import { PbbThemeProvider } from "@/components/pbb/PbbThemeContext";
+import { PbbShell } from "@/components/pbb/PbbShell";
+import PbbHome from "@/pages/pbb/PbbHome";
+import PbbComingSoon from "@/pages/pbb/PbbComingSoon";
 
 // Existing project routes are temporarily paused while wireframe mode is active.
 // import { AnimatePresence, motion } from "framer-motion";
@@ -160,10 +164,89 @@ function PausedRoute() {
   );
 }
 
+function PbbRoute({ children }: { children: React.ReactNode }) {
+  return (
+    <PbbThemeProvider>
+      <PbbShell>{children}</PbbShell>
+    </PbbThemeProvider>
+  );
+}
+
 function ActiveRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<WireframeIndex />} />
+      {/* Production PBB UI Routes */}
+      <Route
+        path="/"
+        element={
+          <PbbRoute>
+            <PbbHome />
+          </PbbRoute>
+        }
+      />
+      <Route
+        path="/about"
+        element={
+          <PbbRoute>
+            <PbbComingSoon
+              title="About Pebbles Business Bay"
+              wireframeSlug="pbb-about-wireframe"
+              description="Developer pedigree, architectural philosophy, and enterprise leasing pillars will be converted next."
+            />
+          </PbbRoute>
+        }
+      />
+      <Route
+        path="/building-plan"
+        element={
+          <PbbRoute>
+            <PbbComingSoon
+              title="Building Plan"
+              wireframeSlug="pbb-building-plan-wireframe"
+              description="Interactive tower stack, 31,682 sq. ft. floor-plate blueprint, 21 lifts, and robotic parking specifications will be converted next."
+            />
+          </PbbRoute>
+        }
+      />
+      <Route
+        path="/location"
+        element={
+          <PbbRoute>
+            <PbbComingSoon
+              title="Location & Connectivity"
+              wireframeSlug="pbb-location-wireframe"
+              description="Interactive corridor map, landmark filters, and commute connectivity will be converted next."
+            />
+          </PbbRoute>
+        }
+      />
+      <Route
+        path="/walkthrough-360"
+        element={
+          <PbbRoute>
+            <PbbComingSoon
+              title="360° Experience"
+              wireframeSlug="pbb-360-walkthrough-wireframe"
+              description="Connected 360° walkthrough experience will be converted next."
+            />
+          </PbbRoute>
+        }
+      />
+      <Route
+        path="/contact"
+        element={
+          <PbbRoute>
+            <PbbComingSoon
+              title="Contact & Leasing Concierge"
+              wireframeSlug="pbb-contact-wireframe"
+              description="Private leasing concierge inquiry form, site gallery details, and map embed will be converted next."
+            />
+          </PbbRoute>
+        }
+      />
+
+      {/* Wireframe Preview Routes */}
+      <Route path="/wireframes" element={<WireframeIndex />} />
       {WIREFRAMES.map((wf) => (
         <Route
           key={wf.slug}

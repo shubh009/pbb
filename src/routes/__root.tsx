@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://pebblesbusinessbay.com/wp-content/uploads/2025/12/cropped-PBB_Final-logo_symbol-2-1-180x180.png",
       },
       { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/TrajanPro-Regular.woff2", crossOrigin: "anonymous" },
-      { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/Satoshi-Regular.woff2", crossOrigin: "anonymous" },
+      // { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/Satoshi-Regular.woff2", crossOrigin: "anonymous" },
     ],
   }),
   shellComponent: RootShell,
