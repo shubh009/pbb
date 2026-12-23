@@ -57,19 +57,87 @@ function PbbModal() {
   const { activeModal, closeModal } = usePbbTheme();
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [visitType, setVisitType] = useState<"site" | "virtual">("site");
-  const [formData, setFormData] = useState({ name: "", contact: "" });
+  const [countryCode, setCountryCode] = useState("+91");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    city: "",
+    phone: "",
+    interest: "",
+  });
+  const [errors, setErrors] = useState<{
+    name?: string;
+    phone?: string;
+    email?: string;
+  }>({});
+
+  const modalField =
+    "w-full border-b border-[var(--pbb-line)] bg-transparent px-0 py-3 font-body text-[1rem] text-[var(--pbb-ink)] outline-none transition-colors duration-300 placeholder:text-[var(--pbb-muted)]/70 focus:border-[var(--pbb-gold)]";
+
+  const COUNTRY_CODES = [
+    { code: "+91", country: "IN", flag: "🇮🇳" },
+    { code: "+1", country: "US", flag: "🇺🇸" },
+    { code: "+44", country: "GB", flag: "🇬🇧" },
+    { code: "+971", country: "AE", flag: "🇦🇪" },
+    { code: "+65", country: "SG", flag: "🇸🇬" },
+    { code: "+61", country: "AU", flag: "🇦🇺" },
+    { code: "+49", country: "DE", flag: "🇩🇪" },
+    { code: "+33", country: "FR", flag: "🇫🇷" },
+  ];
+
+  const SPACE_OPTIONS = [
+    "Full Floor Plate (31,682 Sq. Ft.)",
+    "Half Floor / Wing",
+    "Boutique Enterprise Suite",
+    "Retail / F&B Atrium",
+    "Custom Built-to-Suit Lease",
+  ];
 
   const handleClose = () => {
     setSubmitted(false);
     setCopied(false);
+    setErrors({});
     closeModal();
   };
+
+  useEffect(() => {
+    if (!activeModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleClose();
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeModal]);
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(window.location.href).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const next: typeof errors = {};
+    if (!formData.name.trim()) next.name = "Please enter your name.";
+    const digits = formData.phone.replace(/\D+/g, "");
+    if (!formData.phone.trim()) next.phone = "Please enter your phone number.";
+    else if (digits.length < 7 || digits.length > 15)
+      next.phone = "Enter a valid phone number.";
+    if (
+      formData.email.trim() &&
+      !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(formData.email.trim())
+    ) {
+      next.email = "Enter a valid email address.";
+    }
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
+    setSubmitted(true);
   };
 
   return (
@@ -79,47 +147,46 @@ function PbbModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+          transition={{ duration: 0.3 }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={
+            activeModal === "share" ? "Share Pebbles Business Bay" : "Enquire Now"
+          }
+          className="fixed inset-0 z-[90] flex items-end justify-center bg-black/55 backdrop-blur-[2px] md:items-center md:p-4"
           onClick={handleClose}
         >
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ y: 48, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 32, opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md rounded-2xl border border-[var(--pbb-gold)]/70 bg-[var(--pbb-bg)] p-6 sm:p-7 shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-[24px] bg-[var(--pbb-bg)] px-6 pb-8 pt-7 shadow-[0_24px_80px_rgba(0,0,0,0.3)] sm:px-8 sm:pb-9 sm:pt-8 md:rounded-[24px] md:px-10"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[var(--pbb-gold)]">
-                  {activeModal === "brochure"
-                    ? "Private Dossier"
-                    : activeModal === "concierge"
-                      ? "Private Concierge"
-                      : "Quick Action"}
-                </p>
-                <h3 className="mt-1 font-serif text-xl normal-case tracking-wide text-[var(--pbb-ink)]">
-                  {activeModal === "brochure"
-                    ? "Unlock E-Brochure"
-                    : activeModal === "concierge"
-                      ? "Schedule a Private Viewing"
-                      : "Share Pebbles Business Bay"}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={handleClose}
-                aria-label="Close modal"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--pbb-line)] text-[var(--pbb-muted)] transition hover:border-[var(--pbb-gold)] hover:text-[var(--pbb-ink)]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+            {/* ADC-style top gold accent bar */}
+            <span className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[var(--pbb-gold)]/70 via-[var(--pbb-gold)] to-[var(--pbb-gold)]/70" />
+
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close dialog"
+              className="absolute right-5 top-5 p-1 text-[var(--pbb-muted)] transition-colors hover:text-[var(--pbb-gold)]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <h3 className="pr-8 font-display text-[1.25rem] uppercase tracking-[0.05em] text-[var(--pbb-ink)] sm:text-[1.45rem] sm:whitespace-nowrap">
+              {activeModal === "share"
+                ? "Share Pebbles Business Bay"
+                : activeModal === "brochure"
+                  ? "Download E-Brochure"
+                  : "Enquire Now"}
+            </h3>
 
             {activeModal === "share" ? (
-              <div className="mt-5 space-y-4">
-                <p className="text-sm text-[var(--pbb-muted)] leading-relaxed">
+              <div className="mt-4 space-y-4">
+                <p className="text-[0.92rem] leading-relaxed text-[var(--pbb-muted)]">
                   Share this flagship commercial address with your team or
                   advisors.
                 </p>
@@ -145,104 +212,173 @@ function PbbModal() {
                 </div>
               </div>
             ) : submitted ? (
-              <div className="mt-6 rounded-xl border border-[var(--pbb-gold)]/50 bg-[var(--pbb-surface)] p-5 text-center">
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[var(--pbb-gold)] text-[var(--pbb-gold-ink)]">
+              <div className="mt-6 rounded-2xl border border-[var(--pbb-gold)]/50 bg-[var(--pbb-surface)] p-6 text-center">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[var(--pbb-gold)] text-[var(--pbb-gold-ink)]">
                   <Check className="h-5 w-5" />
                 </div>
-                <p className="mt-3 font-serif text-lg text-[var(--pbb-ink)]">
+                <p className="mt-3 font-display text-lg text-[var(--pbb-ink)]">
                   Request Received
                 </p>
-                <p className="mt-1 text-xs text-[var(--pbb-muted)]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--pbb-muted)]">
                   {activeModal === "brochure"
-                    ? "Our concierge will share the E-Brochure access link shortly."
-                    : "Our leasing team will contact you to confirm your private walkthrough."}
+                    ? "Our leasing desk will share the E-Brochure access link shortly."
+                    : "Thank you! Our team will get back to you shortly."}
                 </p>
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="mt-4 rounded-full bg-[var(--pbb-gold)] px-6 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pbb-gold-ink)]"
+                  className="mt-5 rounded-[10px] bg-[var(--pbb-gold)] px-7 py-2.5 font-ui text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[var(--pbb-gold-ink)] transition hover:opacity-90"
                 >
                   Done
                 </button>
               </div>
             ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
-                }}
-                className="mt-5 space-y-3.5"
-              >
-                <p className="text-xs text-[var(--pbb-muted)] leading-relaxed">
+              <>
+                <p className="mt-2 text-[0.9rem] leading-relaxed text-[var(--pbb-muted)] sm:whitespace-nowrap">
                   {activeModal === "brochure"
-                    ? "Enter your details to receive the architectural dossier and floor-plate PDF."
-                    : "Book a curated tour of Pebbles Business Bay with our enterprise leasing desk."}
+                    ? "Enter your details to receive the E-Brochure."
+                    : "Fill in your details and we will get back to you."}
                 </p>
 
-                {activeModal === "concierge" && (
-                  <input
-                    required
-                    type="text"
-                    placeholder="Full Name"
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData((p) => ({ ...p, name: e.target.value }))
-                    }
-                    className="w-full rounded-xl border border-[var(--pbb-line)] bg-[var(--pbb-surface)] px-3.5 py-2.5 text-sm text-[var(--pbb-ink)] placeholder:text-[var(--pbb-muted)] focus:border-[var(--pbb-gold)] focus:outline-none"
-                  />
-                )}
+                <form
+                  className="mt-7 space-y-5"
+                  noValidate
+                  onSubmit={handleSubmit}
+                >
+                  {/* Name */}
+                  <div>
+                    <input
+                      value={formData.name}
+                      onChange={(e) =>
+                        setFormData((p) => ({ ...p, name: e.target.value }))
+                      }
+                      placeholder="Name*"
+                      className={modalField}
+                      autoComplete="name"
+                      aria-invalid={!!errors.name}
+                    />
+                    {errors.name && (
+                      <p className="mt-1.5 text-xs text-red-500">
+                        {errors.name}
+                      </p>
+                    )}
+                  </div>
 
-                <input
-                  required
-                  type="text"
-                  placeholder={
-                    activeModal === "brochure"
-                      ? "Mobile / Work Email"
-                      : "Phone / WhatsApp Number"
-                  }
-                  value={formData.contact}
-                  onChange={(e) =>
-                    setFormData((p) => ({ ...p, contact: e.target.value }))
-                  }
-                  className="w-full rounded-xl border border-[var(--pbb-line)] bg-[var(--pbb-surface)] px-3.5 py-2.5 text-sm text-[var(--pbb-ink)] placeholder:text-[var(--pbb-muted)] focus:border-[var(--pbb-gold)] focus:outline-none"
-                />
+                  {/* Email */}
+                  <div>
+                    <input
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData((p) => ({ ...p, email: e.target.value }))
+                      }
+                      placeholder="Email"
+                      className={modalField}
+                      autoComplete="email"
+                      aria-invalid={!!errors.email}
+                    />
+                    {errors.email && (
+                      <p className="mt-1.5 text-xs text-red-500">
+                        {errors.email}
+                      </p>
+                    )}
+                  </div>
 
-                {activeModal === "concierge" && (
-                  <div className="grid grid-cols-2 gap-2.5 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => setVisitType("site")}
-                      className={`rounded-xl border px-3 py-2.5 font-mono text-[11px] uppercase tracking-wider transition ${
-                        visitType === "site"
-                          ? "border-[var(--pbb-gold)] bg-[var(--pbb-gold-soft)] text-[var(--pbb-gold)]"
-                          : "border-[var(--pbb-line)] text-[var(--pbb-muted)] hover:border-[var(--pbb-gold)]/50"
-                      }`}
+                  {/* City (Optional) */}
+                  <div>
+                    <input
+                      value={formData.city}
+                      onChange={(e) =>
+                        setFormData((p) => ({ ...p, city: e.target.value }))
+                      }
+                      placeholder="City (Optional)"
+                      className={modalField}
+                      autoComplete="address-level2"
+                    />
+                  </div>
+
+                  {/* Phone No. with Country Code */}
+                  <div>
+                    <div className="flex items-center gap-3 border-b border-[var(--pbb-line)] py-1 transition-colors duration-300 focus-within:border-[var(--pbb-gold)]">
+                      <select
+                        value={countryCode}
+                        onChange={(e) => setCountryCode(e.target.value)}
+                        className="cursor-pointer bg-transparent py-2 font-body text-[0.95rem] text-[var(--pbb-ink)] outline-none"
+                        aria-label="Country Code"
+                      >
+                        {COUNTRY_CODES.map((c) => (
+                          <option
+                            key={`${c.country}-${c.code}`}
+                            value={c.code}
+                            className="bg-[var(--pbb-bg)] text-[var(--pbb-ink)]"
+                          >
+                            {c.flag} {c.code}
+                          </option>
+                        ))}
+                      </select>
+
+                      <div className="h-4 w-px shrink-0 bg-[var(--pbb-line)]" />
+
+                      <input
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData((p) => ({ ...p, phone: e.target.value }))
+                        }
+                        placeholder="Phone No.*"
+                        className="w-full bg-transparent py-2 font-body text-[1rem] text-[var(--pbb-ink)] outline-none placeholder:text-[var(--pbb-muted)]/70"
+                        autoComplete="tel"
+                        inputMode="tel"
+                        aria-invalid={!!errors.phone}
+                      />
+                    </div>
+                    {errors.phone && (
+                      <p className="mt-1.5 text-xs text-red-500">
+                        {errors.phone}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Space Requirement */}
+                  <div>
+                    <select
+                      value={formData.interest}
+                      onChange={(e) =>
+                        setFormData((p) => ({ ...p, interest: e.target.value }))
+                      }
+                      className={`${modalField} cursor-pointer appearance-none`}
+                      aria-label="Select Space Requirement"
                     >
-                      Private Site Visit
-                    </button>
+                      <option
+                        value=""
+                        className="bg-[var(--pbb-bg)] text-[var(--pbb-muted)]"
+                      >
+                        Select space requirement
+                      </option>
+                      {SPACE_OPTIONS.map((opt) => (
+                        <option
+                          key={opt}
+                          value={opt}
+                          className="bg-[var(--pbb-bg)] text-[var(--pbb-ink)]"
+                        >
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Submit Button */}
+                  <div className="pt-3">
                     <button
-                      type="button"
-                      onClick={() => setVisitType("virtual")}
-                      className={`rounded-xl border px-3 py-2.5 font-mono text-[11px] uppercase tracking-wider transition ${
-                        visitType === "virtual"
-                          ? "border-[var(--pbb-gold)] bg-[var(--pbb-gold-soft)] text-[var(--pbb-gold)]"
-                          : "border-[var(--pbb-line)] text-[var(--pbb-muted)] hover:border-[var(--pbb-gold)]/50"
-                      }`}
+                      type="submit"
+                      className="inline-flex w-full items-center justify-center gap-2.5 rounded-[10px] bg-[var(--pbb-gold)] py-4 font-ui text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[var(--pbb-gold-ink)] transition-opacity duration-300 hover:opacity-90"
                     >
-                      Virtual Tour
+                      {activeModal === "brochure"
+                        ? "Download E-Brochure"
+                        : "Submit"}
                     </button>
                   </div>
-                )}
-
-                <button
-                  type="submit"
-                  className="mt-2 w-full rounded-full bg-[var(--pbb-gold)] py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--pbb-gold-ink)] transition hover:opacity-90"
-                >
-                  {activeModal === "brochure"
-                    ? "Send Access Link"
-                    : "Confirm Request"}
-                </button>
-              </form>
+                </form>
+              </>
             )}
           </motion.div>
         </motion.div>

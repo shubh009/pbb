@@ -7,8 +7,8 @@ import PbbHome from "@/pages/pbb/PbbHome";
 import PbbAbout from "@/pages/pbb/PbbAbout";
 import PbbBuildingPlan from "@/pages/pbb/PbbBuildingPlan";
 import PbbLocation from "@/pages/pbb/PbbLocation";
+import PbbContact from "@/pages/pbb/PbbContact";
 import PbbWalkthrough360 from "@/pages/pbb/PbbWalkthrough360";
-import PbbComingSoon from "@/pages/pbb/PbbComingSoon";
 
 // Existing project routes are temporarily paused while wireframe mode is active.
 // import { AnimatePresence, motion } from "framer-motion";
@@ -224,11 +224,7 @@ function ActiveRoutes() {
         path="/contact"
         element={
           <PbbRoute>
-            <PbbComingSoon
-              title="Contact & Leasing Concierge"
-              wireframeSlug="pbb-contact-wireframe"
-              description="Private leasing concierge inquiry form, site gallery details, and map embed will be converted next."
-            />
+            <PbbContact />
           </PbbRoute>
         }
       />
