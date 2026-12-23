@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import { PbbThemeProvider } from "@/components/pbb/PbbThemeContext";
 import { PbbShell } from "@/components/pbb/PbbShell";
 import PbbHome from "@/pages/pbb/PbbHome";
+import PbbBuildingPlan from "@/pages/pbb/PbbBuildingPlan";
 import PbbComingSoon from "@/pages/pbb/PbbComingSoon";
 
 // Existing project routes are temporarily paused while wireframe mode is active.
@@ -200,11 +201,7 @@ function ActiveRoutes() {
         path="/building-plan"
         element={
           <PbbRoute>
-            <PbbComingSoon
-              title="Building Plan"
-              wireframeSlug="pbb-building-plan-wireframe"
-              description="Interactive tower stack, 31,682 sq. ft. floor-plate blueprint, 21 lifts, and robotic parking specifications will be converted next."
-            />
+            <PbbBuildingPlan />
           </PbbRoute>
         }
       />
