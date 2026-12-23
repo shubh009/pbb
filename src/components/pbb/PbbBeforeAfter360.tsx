@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowsLeftRight } from "@phosphor-icons/react";
 
-const BEFORE_SRC = "/360/Office_360.png";
-const AFTER_SRC = "/360/Office-core_360.png";
+const BEFORE_SRC = "/360/Office-core_360.png";
+const AFTER_SRC = "/360/Office_360.png";
 
 export default function PbbBeforeAfter360() {
   const frameRef = useRef<HTMLDivElement>(null);

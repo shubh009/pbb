@@ -527,6 +527,22 @@ export function PbbShell({ children }: { children: ReactNode }) {
         )}
       </AnimatePresence>
 
+      {/* Discrete Edge-Tucked Theme Toggle (hidden by default, slides out on hover) */}
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label={`Switch to ${theme === "ivory" ? "Midnight Blueprint" : "Atelier Ivory"} theme`}
+        title={`Switch to ${theme === "ivory" ? "Midnight Blueprint" : "Atelier Ivory"} mode`}
+        className="fixed bottom-6 left-0 z-40 inline-flex -translate-x-[calc(100%-34px)] items-center gap-2.5 rounded-r-full border border-l-0 border-[var(--pbb-line)] bg-[var(--pbb-surface)]/95 py-2.5 pl-4 pr-3 font-ui text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[var(--pbb-ink)] shadow-lg backdrop-blur-md transition-transform duration-300 hover:translate-x-0 hover:border-[var(--pbb-gold)] focus-visible:translate-x-0"
+      >
+        <span>{theme === "ivory" ? "Dark Mode" : "Light Mode"}</span>
+        {theme === "ivory" ? (
+          <Moon className="h-4 w-4 shrink-0 text-[var(--pbb-gold)]" />
+        ) : (
+          <Sun className="h-4 w-4 shrink-0 text-[var(--pbb-gold)]" />
+        )}
+      </button>
+
       {/* Main Content */}
       <main className="flex-1 pt-[66px] sm:pt-[78px] md:pt-[86px]">{children}</main>
 

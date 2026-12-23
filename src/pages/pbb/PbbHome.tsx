@@ -1,9 +1,11 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowRight,
   ShieldCheck,
+  SpeakerHigh,
+  SpeakerSlash,
   Tree,
   Compass,
   UsersThree,
@@ -56,12 +58,12 @@ const AMENITIES: Pillar[] = [
     alt: "Indoor Food Court at Pebbles Business Bay",
   },
   {
-    name: "Conference Room",
-    line: "Executive Boardroom Suites",
+    name: "Cafeteria",
+    line: "Refreshed Breakouts & Dining",
     icon: Tree,
     image:
       "https://pebblesbusinessbay.com/wp-content/uploads/2026/01/Mask-group-13.png",
-    alt: "Conference Room at Pebbles Business Bay",
+    alt: "Cafeteria at Pebbles Business Bay",
   },
   {
     name: "Fastag Entry System",
@@ -148,15 +150,26 @@ function ShowcasePanel() {
 
 export default function PbbHome() {
   const { openModal } = usePbbTheme();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  const toggleMute = () => {
+    const next = !muted;
+    setMuted(next);
+    if (videoRef.current) {
+      videoRef.current.muted = next;
+    }
+  };
 
   return (
     <div className="w-full">
-      {/* 01. HERO — Full-screen autoplay video (no text or overlays) */}
+      {/* 01. HERO — Full-screen autoplay video (default muted with sound toggle) */}
       <section className="relative h-[calc(100vh-66px)] sm:h-[calc(100vh-78px)] md:h-[calc(100vh-86px)] min-h-[420px] w-full overflow-hidden border-b border-[var(--pbb-line)] bg-[#0B1016]">
         <video
+          ref={videoRef}
           autoPlay
           loop
-          muted
+          muted={muted}
           playsInline
           poster="/360/Entrance_360.png"
           aria-label="Pebbles Business Bay architectural film"
@@ -164,6 +177,21 @@ export default function PbbHome() {
         >
           <source src="/brand/pbb-banner-video.mp4" type="video/mp4" />
         </video>
+
+        {/* Mute / Unmute Icon-Only Floating Control */}
+        <button
+          type="button"
+          onClick={toggleMute}
+          aria-label={muted ? "Unmute hero video" : "Mute hero video"}
+          title={muted ? "Unmute" : "Mute"}
+          className="absolute bottom-5 right-5 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-[#0B1016]/60 text-[#F8F5EE] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[#D4B47A] hover:text-[#D4B47A] sm:bottom-8 sm:right-8"
+        >
+          {muted ? (
+            <SpeakerSlash size={18} weight="duotone" />
+          ) : (
+            <SpeakerHigh size={18} weight="duotone" />
+          )}
+        </button>
       </section>
 
       {/* 02. BRAND STATEMENT — ADC-style pure typography, no card */}
@@ -220,8 +248,8 @@ export default function PbbHome() {
             <p className="font-ui text-[0.65rem] font-medium uppercase tracking-[0.34em] text-[#D4B47A]">
               Developer Vision &amp; Credibility
             </p>
-            <h2 className="h-display mt-4 text-[#F8F5EE]">
-              Abhinav Group, Pune
+            <h2 className="h-display mt-4 whitespace-nowrap text-[#F8F5EE]">
+              Abhinav Group
             </h2>
             <span className="mx-auto mt-7 block h-px w-16 bg-[#D4B47A]" />
             <p className="mx-auto mt-7 max-w-2xl text-[1.02rem] leading-[1.9] text-white/85">
