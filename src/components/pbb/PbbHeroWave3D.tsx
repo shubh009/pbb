@@ -38,6 +38,7 @@ export default function PbbHeroWave3D({ anchorRef }: PbbHeroWave3DProps) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let rafId = 0;
+    let isLoopRunning = false;
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -46,8 +47,6 @@ export default function PbbHeroWave3D({ anchorRef }: PbbHeroWave3DProps) {
     let targetX = 0;
     let targetY = 0;
     let time = 0;
-    let lastDropTime = -10;
-    let lastAnchorDropTime = -10;
     let lastPointerRipple = -10;
 
     // 3D Water Plane grid parameters
@@ -58,28 +57,17 @@ export default function PbbHeroWave3D({ anchorRef }: PbbHeroWave3DProps) {
     const FOV = 540;
     const WAVE_SPEED = 240; // world units per second
     const WAVE_FREQ = 0.055; // radians per world unit
-    const RIPPLE_LIFE = 5.4; // seconds before fading out
+    const RIPPLE_LIFE = 4.6; // seconds before fading out
 
-    // Active pebble impacts
+    // Single initial pebble-drop ripple that plays once and settles into calm water
     const ripples: Ripple[] = [
-      { wx: 180, wz: 20, age: 0.7, strength: 1.0 },
-      { wx: -220, wz: -90, age: 2.4, strength: 0.75 },
+      { wx: 200, wz: 30, age: 0.15, strength: 1.0 },
     ];
-
-    // Curated ambient drop spots (weighted slightly right of center for visual balance)
-    const DROP_SPOTS = [
-      { wx: 210, wz: 10 },
-      { wx: -160, wz: 120 },
-      { wx: 60, wz: -130 },
-      { wx: 360, wz: -70 },
-      { wx: -280, wz: -60 },
-      { wx: 140, wz: 150 },
-    ];
-    let dropIndex = 0;
 
     const addRipple = (wx: number, wz: number, strength = 1.0) => {
       ripples.push({ wx, wz, age: 0, strength });
       if (ripples.length > 7) ripples.shift();
+      ensureLoop();
     };
 
     const resize = () => {
@@ -130,10 +118,12 @@ export default function PbbHeroWave3D({ anchorRef }: PbbHeroWave3DProps) {
       targetX = (sx / rect.width - 0.5) * 2;
       targetY = (sy / rect.height - 0.5) * 2;
 
-      if (!prefersReducedMotion && time - lastPointerRipple > 0.75) {
+      if (!prefersReducedMotion && time - lastPointerRipple > 0.35) {
         const w = screenToWorld(sx, sy);
-        addRipple(w.wx, w.wz, 0.55);
+        addRipple(w.wx, w.wz, 0.85);
         lastPointerRipple = time;
+      } else {
+        ensureLoop();
       }
     };
 
@@ -147,6 +137,7 @@ export default function PbbHeroWave3D({ anchorRef }: PbbHeroWave3DProps) {
     const onPointerLeave = () => {
       targetX = 0;
       targetY = 0;
+      ensureLoop();
     };
 
     const palette =
@@ -292,7 +283,7 @@ export default function PbbHeroWave3D({ anchorRef }: PbbHeroWave3DProps) {
       pointerX += (targetX - pointerX) * 0.05;
       pointerY += (targetY - pointerY) * 0.05;
 
-      // Advance ripple physics & drop new ambient pebbles
+      // Advance active ripple physics (no infinite auto-drops; plays once then waits for cursor)
       if (!prefersReducedMotion) {
         const dt = 0.016;
         time += dt;
@@ -301,20 +292,6 @@ export default function PbbHeroWave3D({ anchorRef }: PbbHeroWave3DProps) {
           if (ripples[i].age >= RIPPLE_LIFE) {
             ripples.splice(i, 1);
           }
-        }
-        // Continuous gentle buoyancy ripples radiating from beneath the anchored card
-        if (time - lastAnchorDropTime > 1.9) {
-          const anchorWorld = getAnchorWorld();
-          if (anchorWorld) {
-            addRipple(anchorWorld.wx, anchorWorld.wz, 0.92);
-            lastAnchorDropTime = time;
-          }
-        }
-        if (time - lastDropTime > 3.1) {
-          const spot = DROP_SPOTS[dropIndex % DROP_SPOTS.length];
-          dropIndex++;
-          addRipple(spot.wx, spot.wz, 0.75);
-          lastDropTime = time;
         }
       }
 
@@ -417,13 +394,29 @@ export default function PbbHeroWave3D({ anchorRef }: PbbHeroWave3DProps) {
         ctx.restore();
       }
 
-      if (!prefersReducedMotion) {
+      // Only keep running animation loop while ripples are active or camera is settling
+      const isCameraMoving =
+        Math.abs(targetX - pointerX) > 0.002 ||
+        Math.abs(targetY - pointerY) > 0.002;
+      if (!prefersReducedMotion && (ripples.length > 0 || isCameraMoving)) {
+        isLoopRunning = true;
         rafId = window.requestAnimationFrame(draw);
+      } else {
+        isLoopRunning = false;
       }
     };
 
+    const ensureLoop = () => {
+      if (prefersReducedMotion || isLoopRunning) return;
+      isLoopRunning = true;
+      rafId = window.requestAnimationFrame(draw);
+    };
+
     resize();
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver(() => {
+      resize();
+      if (!isLoopRunning) draw();
+    });
     const parent = canvas.parentElement;
     if (parent) ro.observe(parent);
     parent?.addEventListener("pointermove", onPointerMove, { passive: true });

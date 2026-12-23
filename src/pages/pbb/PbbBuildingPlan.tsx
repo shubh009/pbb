@@ -232,12 +232,14 @@ export default function PbbBuildingPlan() {
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className="space-y-6 lg:col-span-7"
             >
+              {/*
               <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--pbb-gold)]/60 bg-[var(--pbb-surface)] px-4 py-1.5 font-ui text-[0.62rem] font-medium uppercase tracking-[0.22em] text-[var(--pbb-gold)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--pbb-gold)]" />
                 <span>
                   Smart Commercial Building Planning · Exclusively for Lease
                 </span>
               </div>
+              */}
 
               <h1 className="h-display text-[var(--pbb-ink)]">
                 Future-Ready Commercial Architecture
@@ -298,8 +300,7 @@ export default function PbbBuildingPlan() {
                   rotateX: [0, 1.4, 0],
                 }}
                 transition={{
-                  duration: 4.8,
-                  repeat: Infinity,
+                  duration: 2.2,
                   ease: "easeInOut",
                 }}
                 className={`relative overflow-hidden rounded-3xl border p-7 backdrop-blur-xl sm:p-8 ${
@@ -315,15 +316,6 @@ export default function PbbBuildingPlan() {
                     theme === "midnight"
                       ? "from-[#60C4EE]/18 via-[#60C4EE]/5 to-transparent"
                       : "from-[#2E80B2]/16 via-[#2E80B2]/5 to-transparent"
-                  }`}
-                />
-                {/* Fine horizon waterline meniscus line */}
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute inset-x-0 bottom-[26%] h-px ${
-                    theme === "midnight"
-                      ? "bg-gradient-to-r from-transparent via-[#7DD3FC]/45 to-transparent"
-                      : "bg-gradient-to-r from-transparent via-[#2E80B2]/35 to-transparent"
                   }`}
                 />
 
