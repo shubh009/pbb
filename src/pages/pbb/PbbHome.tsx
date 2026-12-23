@@ -160,7 +160,7 @@ export default function PbbHome() {
           aria-label="Pebbles Business Bay architectural film"
           className="h-full w-full object-cover"
         >
-          <source src="/videos/pbb-hero.mp4" type="video/mp4" />
+          <source src="/brand/pbb-banner-video.mp4" type="video/mp4" />
         </video>
       </section>
 
