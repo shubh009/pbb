@@ -15,6 +15,7 @@ import { usePbbTheme } from "@/components/pbb/PbbThemeContext";
 import PbbLocationMap from "@/components/pbb/PbbLocationMap";
 import PbbHeroWave3D from "@/components/pbb/PbbHeroWave3D";
 import PbbBlueprintCtaBg from "@/components/pbb/PbbBlueprintCtaBg";
+import PbbLocationDial from "@/components/pbb/PbbLocationDial";
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -63,7 +64,7 @@ export default function PbbLocation() {
   return (
     <div className="w-full">
       {/* 01. LOCATION HERO — Architectural Split */}
-      <section className="relative overflow-hidden border-b border-[var(--pbb-line)] bg-[var(--pbb-bg)] py-16 md:py-24 lg:py-28">
+      <section className="relative flex min-h-[520px] items-center overflow-hidden border-b border-[var(--pbb-line)] bg-[var(--pbb-bg)] py-16 md:py-24 lg:min-h-[620px]">
         {/* 3D Interactive Water Ripple Mesh */}
         <PbbHeroWave3D anchorRef={siteCardRef} />
         {/* Soft vignette so hero typography & card stay crisp */}
@@ -119,7 +120,8 @@ export default function PbbLocation() {
               </div>
             </motion.div>
 
-            {/* Right: Site Coordinates & Key Drive-Times Card */}
+            {/* Right: Site Coordinates & Key Drive-Times Card (temporarily commented out — replaced by rotating orbital dial) */}
+            {/*
             <motion.div
               {...fadeUp}
               transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
@@ -175,8 +177,12 @@ export default function PbbLocation() {
                 </a>
               </div>
             </motion.div>
+            */}
           </div>
         </div>
+
+        {/* Rotating Half-Circle Orbital Connectivity Dial (CapitaSpring-inspired) */}
+        <PbbLocationDial />
       </section>
 
       {/* 02. INTERACTIVE CORRIDOR MAP + LANDMARK EXPLORER */}
