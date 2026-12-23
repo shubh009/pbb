@@ -13,6 +13,8 @@ import type { Icon } from "@phosphor-icons/react";
 import { usePbbTheme } from "@/components/pbb/PbbThemeContext";
 import Counter from "@/components/Counter";
 import PbbBeforeAfter360 from "@/components/pbb/PbbBeforeAfter360";
+import PbbHeroWave3D from "@/components/pbb/PbbHeroWave3D";
+import PbbBlueprintCtaBg from "@/components/pbb/PbbBlueprintCtaBg";
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -359,6 +361,10 @@ export default function PbbHome() {
 
         <div className="pointer-events-none absolute -left-28 top-1/2 h-[350px] w-[350px] -translate-y-1/2 rounded-full border border-[var(--pbb-gold)]/20 opacity-60 sm:h-[520px] sm:w-[520px]" />
         <div className="pointer-events-none absolute -right-28 bottom-0 h-[300px] w-[300px] rounded-full border border-[var(--pbb-gold)]/15 opacity-50 sm:h-[440px] sm:w-[440px]" />
+
+        {/* Interactive water ripple layer + architectural blueprint line-draw (trigger on scroll into view) */}
+        <PbbHeroWave3D triggerOnView />
+        <PbbBlueprintCtaBg />
 
         <motion.div {...fadeUp} className="container-x relative z-20 text-center">
           <h2 className="h-display mx-auto max-w-3xl text-[var(--pbb-ink)]">

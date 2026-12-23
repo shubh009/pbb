@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import { PbbThemeProvider } from "@/components/pbb/PbbThemeContext";
 import { PbbShell } from "@/components/pbb/PbbShell";
 import PbbHome from "@/pages/pbb/PbbHome";
+import PbbAbout from "@/pages/pbb/PbbAbout";
 import PbbBuildingPlan from "@/pages/pbb/PbbBuildingPlan";
 import PbbWalkthrough360 from "@/pages/pbb/PbbWalkthrough360";
 import PbbComingSoon from "@/pages/pbb/PbbComingSoon";
@@ -190,11 +191,7 @@ function ActiveRoutes() {
         path="/about"
         element={
           <PbbRoute>
-            <PbbComingSoon
-              title="About Pebbles Business Bay"
-              wireframeSlug="pbb-about-wireframe"
-              description="Developer pedigree, architectural philosophy, and enterprise leasing pillars will be converted next."
-            />
+            <PbbAbout />
           </PbbRoute>
         }
       />

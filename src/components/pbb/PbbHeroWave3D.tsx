@@ -15,6 +15,8 @@ interface Ripple {
 interface PbbHeroWave3DProps {
   /** Optional element (e.g. Tower Scale card) that radiates ripples and feels seated in the water. */
   anchorRef?: RefObject<HTMLElement | null>;
+  /** When true, delays the initial ripple until the section scrolls into view. */
+  triggerOnView?: boolean;
 }
 
 /**
@@ -23,7 +25,10 @@ interface PbbHeroWave3DProps {
  * hero also creates live expanding ripples. When anchorRef is provided, gentle
  * buoyancy ripples continuously radiate directly from under that card.
  */
-export default function PbbHeroWave3D({ anchorRef }: PbbHeroWave3DProps) {
+export default function PbbHeroWave3D({
+  anchorRef,
+  triggerOnView = false,
+}: PbbHeroWave3DProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme } = usePbbTheme();
 
@@ -60,9 +65,10 @@ export default function PbbHeroWave3D({ anchorRef }: PbbHeroWave3DProps) {
     const RIPPLE_LIFE = 4.6; // seconds before fading out
 
     // Single initial pebble-drop ripple that plays once and settles into calm water
-    const ripples: Ripple[] = [
-      { wx: 200, wz: 30, age: 0.15, strength: 1.0 },
-    ];
+    const ripples: Ripple[] = triggerOnView
+      ? []
+      : [{ wx: 200, wz: 30, age: 0.15, strength: 1.0 }];
+    let hasTriggeredViewRipple = !triggerOnView;
 
     const addRipple = (wx: number, wz: number, strength = 1.0) => {
       ripples.push({ wx, wz, age: 0, strength });
@@ -423,16 +429,35 @@ export default function PbbHeroWave3D({ anchorRef }: PbbHeroWave3DProps) {
     parent?.addEventListener("pointerdown", onPointerDown, { passive: true });
     parent?.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
+    let io: IntersectionObserver | null = null;
+    if (triggerOnView && parent && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (hasTriggeredViewRipple) return;
+          if (entries.some((entry) => entry.isIntersecting)) {
+            hasTriggeredViewRipple = true;
+            if (!prefersReducedMotion) {
+              addRipple(180, 20, 1.0);
+            }
+            io?.disconnect();
+          }
+        },
+        { threshold: 0.25 },
+      );
+      io.observe(parent);
+    }
+
     draw();
 
     return () => {
       window.cancelAnimationFrame(rafId);
       ro.disconnect();
+      io?.disconnect();
       parent?.removeEventListener("pointermove", onPointerMove);
       parent?.removeEventListener("pointerdown", onPointerDown);
       parent?.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, [theme, anchorRef]);
+  }, [theme, anchorRef, triggerOnView]);
 
   return (
     <canvas

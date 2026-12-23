@@ -17,6 +17,7 @@ import {
 } from "@phosphor-icons/react";
 import { usePbbTheme } from "@/components/pbb/PbbThemeContext";
 import PbbHeroWave3D from "@/components/pbb/PbbHeroWave3D";
+import PbbBlueprintCtaBg from "@/components/pbb/PbbBlueprintCtaBg";
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -605,7 +606,11 @@ export default function PbbBuildingPlan() {
         <div className="pointer-events-none absolute -left-24 top-1/2 h-[320px] w-[320px] -translate-y-1/2 rounded-full border border-[var(--pbb-gold)]/15" />
         <div className="pointer-events-none absolute -right-24 bottom-0 h-[280px] w-[280px] rounded-full border border-[var(--pbb-gold)]/15" />
 
-        <motion.div {...fadeUp} className="container-x relative z-10">
+        {/* Interactive water ripple layer + architectural blueprint line-draw (trigger on scroll into view) */}
+        <PbbHeroWave3D triggerOnView />
+        <PbbBlueprintCtaBg />
+
+        <motion.div {...fadeUp} className="container-x relative z-20">
           <p className="kicker mx-auto justify-center">Bespoke Leasing</p>
           <h2 className="h-section mx-auto mt-5 max-w-3xl text-[var(--pbb-ink)]">
             Plan Your Office Space at Pebbles Business Bay
