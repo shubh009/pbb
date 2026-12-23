@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, MapPin } from "lucide-react";
@@ -13,6 +13,8 @@ import {
 } from "@/data/pbbLocation";
 import { usePbbTheme } from "@/components/pbb/PbbThemeContext";
 import PbbLocationMap from "@/components/pbb/PbbLocationMap";
+import PbbHeroWave3D from "@/components/pbb/PbbHeroWave3D";
+import PbbBlueprintCtaBg from "@/components/pbb/PbbBlueprintCtaBg";
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -23,6 +25,7 @@ const fadeUp = {
 
 export default function PbbLocation() {
   const { openModal } = usePbbTheme();
+  const siteCardRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState<LandmarkCategory>("all");
   const [selectedId, setSelectedId] = useState<string>(LANDMARKS[0].id);
   const [copied, setCopied] = useState(false);
@@ -60,8 +63,19 @@ export default function PbbLocation() {
   return (
     <div className="w-full">
       {/* 01. LOCATION HERO — Architectural Split */}
-      <section className="relative border-b border-[var(--pbb-line)] bg-[var(--pbb-bg)] py-16 md:py-24 lg:py-28">
-        <div className="container-x">
+      <section className="relative overflow-hidden border-b border-[var(--pbb-line)] bg-[var(--pbb-bg)] py-16 md:py-24 lg:py-28">
+        {/* 3D Interactive Water Ripple Mesh */}
+        <PbbHeroWave3D anchorRef={siteCardRef} />
+        {/* Soft vignette so hero typography & card stay crisp */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[var(--pbb-bg)]/85 via-[var(--pbb-bg)]/35 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[var(--pbb-bg)] to-transparent"
+        />
+        <div className="container-x relative z-10">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left: Editorial Positioning */}
             <motion.div {...fadeUp} className="space-y-6 lg:col-span-7">
@@ -111,7 +125,10 @@ export default function PbbLocation() {
               transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5"
             >
-              <div className="space-y-5 rounded-2xl border border-[var(--pbb-line)] bg-[var(--pbb-surface)] p-6 shadow-sm sm:p-7">
+              <div
+                ref={siteCardRef}
+                className="space-y-5 rounded-2xl border border-[var(--pbb-line)] bg-[var(--pbb-surface)]/85 p-6 shadow-sm backdrop-blur-md sm:p-7"
+              >
                 <div className="flex items-start justify-between gap-3 border-b border-[var(--pbb-line)] pb-4">
                   <div className="space-y-1">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--pbb-gold)]">
@@ -300,6 +317,10 @@ export default function PbbLocation() {
 
         <div className="pointer-events-none absolute -left-28 top-1/2 h-[350px] w-[350px] -translate-y-1/2 rounded-full border border-[var(--pbb-gold)]/20 opacity-60 sm:h-[520px] sm:w-[520px]" />
         <div className="pointer-events-none absolute -right-28 bottom-0 h-[300px] w-[300px] rounded-full border border-[var(--pbb-gold)]/15 opacity-50 sm:h-[440px] sm:w-[440px]" />
+
+        {/* Interactive water ripple layer + architectural blueprint line-draw (trigger on scroll into view) */}
+        <PbbHeroWave3D triggerOnView />
+        <PbbBlueprintCtaBg />
 
         <motion.div {...fadeUp} className="container-x relative z-20 text-center">
           <h2 className="h-display mx-auto max-w-3xl text-[var(--pbb-ink)]">
