@@ -358,6 +358,111 @@
     linear-gradient(to bottom, var(--pbb-gold-soft) 1px, transparent 1px);
 }
 
+/* 360° Walkthrough Subtle Water Ripple Keyframes */
+@keyframes pbbClickRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.95);
+    opacity: 0;
+  }
+}
+
+@keyframes pbbPinRipple {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pbbRadarPulse {
+  0% {
+    r: 5px;
+    opacity: 0.75;
+  }
+  100% {
+    r: 18px;
+    opacity: 0;
+  }
+}
+
+.pbb-click-ripple {
+  animation: pbbClickRipple 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pbb-pin-ripple {
+  opacity: 0;
+  animation: none;
+}
+
+.pbb-hotspot-pin:hover .pbb-pin-ripple--gold,
+.psv-marker:hover .pbb-pin-ripple--gold,
+.pbb-hotspot-pin:focus-visible .pbb-pin-ripple--gold {
+  animation: pbbPinRipple 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0s infinite;
+}
+
+.pbb-hotspot-pin:hover .pbb-pin-ripple--aqua,
+.psv-marker:hover .pbb-pin-ripple--aqua,
+.pbb-hotspot-pin:focus-visible .pbb-pin-ripple--aqua {
+  animation: pbbPinRipple 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s infinite;
+}
+
+.pbb-radar-pulse {
+  animation: pbbRadarPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* One-Time Entry Ripple (On Load) */
+@keyframes pbbEntryRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.12);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.9);
+    opacity: 0;
+  }
+}
+
+.pbb-entry-ripple {
+  animation: pbbEntryRipple 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Override Photo Sphere Viewer Virtual Tour floor arrow single-shot hover ring
+   with continuous concentric aqua + gold ripple rings while hovered. */
+@keyframes pbbFloorArrowRipple {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(125, 211, 252, 0.85),
+      0 0 0 0 rgba(212, 180, 122, 0);
+  }
+  25% {
+    box-shadow:
+      0 0 0 8px rgba(125, 211, 252, 0.72),
+      0 0 0 2px rgba(212, 180, 122, 0.85);
+  }
+  65% {
+    box-shadow:
+      0 0 0 22px rgba(125, 211, 252, 0),
+      0 0 0 14px rgba(212, 180, 122, 0.45);
+  }
+  100% {
+    box-shadow:
+      0 0 0 28px rgba(125, 211, 252, 0),
+      0 0 0 26px rgba(212, 180, 122, 0);
+  }
+}
+
+.psv-virtual-tour-arrow:hover,
+.psv-virtual-tour-arrow:focus-visible {
+  animation: pbbFloorArrowRipple 1.45s cubic-bezier(0.16, 1, 0.3, 1) infinite !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

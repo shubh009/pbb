@@ -5,6 +5,7 @@ import { PbbThemeProvider } from "@/components/pbb/PbbThemeContext";
 import { PbbShell } from "@/components/pbb/PbbShell";
 import PbbHome from "@/pages/pbb/PbbHome";
 import PbbBuildingPlan from "@/pages/pbb/PbbBuildingPlan";
+import PbbWalkthrough360 from "@/pages/pbb/PbbWalkthrough360";
 import PbbComingSoon from "@/pages/pbb/PbbComingSoon";
 
 // Existing project routes are temporarily paused while wireframe mode is active.
@@ -221,11 +222,7 @@ function ActiveRoutes() {
         path="/walkthrough-360"
         element={
           <PbbRoute>
-            <PbbComingSoon
-              title="360° Experience"
-              wireframeSlug="pbb-360-walkthrough-wireframe"
-              description="Connected 360° walkthrough experience will be converted next."
-            />
+            <PbbWalkthrough360 />
           </PbbRoute>
         }
       />
