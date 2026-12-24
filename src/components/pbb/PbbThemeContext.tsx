@@ -20,13 +20,13 @@ interface PbbThemeContextValue {
 
 const PbbThemeContext = createContext<PbbThemeContextValue | null>(null);
 
-const STORAGE_KEY = "pbb-ui-theme";
+const STORAGE_KEY = "pbb-ui-theme-v2";
 
 export function PbbThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<PbbTheme>(() => {
-    if (typeof window === "undefined") return "ivory";
+    if (typeof window === "undefined") return "midnight";
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    return saved === "midnight" ? "midnight" : "ivory";
+    return saved === "ivory" ? "ivory" : "midnight";
   });
 
   const [activeModal, setActiveModal] = useState<PbbModalType>(null);
