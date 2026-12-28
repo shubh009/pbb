@@ -584,7 +584,7 @@ export function PbbShell({ children }: { children: ReactNode }) {
                     Icon: InstagramLogo,
                   },
                   {
-                    href: "https://www.facebook.com/share/1GAVQJ6r2k/",
+                    href: "https://www.facebook.com/AbhinavGroup/",
                     label: "Facebook",
                     Icon: FacebookLogo,
                   },

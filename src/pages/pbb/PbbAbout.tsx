@@ -44,7 +44,7 @@ const PEDIGREE_METRICS = [
 const PILLARS = [
   {
     num: "01",
-    title: "Grade-A Specs",
+    title: "Next-Gen Corporate Office Spaces",
     description:
       "Double-glazed facade, high-speed elevators, and 100% power backup.",
     icon: Buildings,
@@ -135,14 +135,11 @@ export default function PbbAbout() {
               <p className="kicker">About Pebbles Business Bay</p>
 
               <h1 className="h-display text-[var(--pbb-ink)]">
-                Architectural Excellence, Exclusively for Lease
+                ARCHITECTURAL EXCELLENCE, BUILT FOR BUSINESS.
               </h1>
 
               <p className="max-w-xl text-base leading-[1.85] text-[var(--pbb-muted)] md:text-lg">
-                Premium office spaces for lease that redefine productivity.
-                Designed around natural daylight, column-free floor plates, and
-                institutional-grade property management — intended solely for
-                leasing, not applicable for sale.
+               A premium commercial destination where thoughtful architecture meets exceptional business potential. Designed around natural daylight, column free floor plates, and institutional grade property management, Pebbles Business Bay offers a space that adapts to the ambitions of businesses, investors, and enterprises alike.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -254,12 +251,12 @@ export default function PbbAbout() {
             <div>
               <p className="kicker">Vision &amp; Governance</p>
               <h2 className="h-section mt-4 text-[var(--pbb-ink)]">
-                Why Enterprises Lease at PBB
+                BUILT AROUND THE WAY BUSINESS GROWS
               </h2>
             </div>
-            <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--pbb-muted)]">
+            {/* <p className="font-ui text-xs uppercase tracking-[0.16em] text-[var(--pbb-muted)]">
               Built for long-term enterprise operations
-            </p>
+            </p> */}
           </motion.div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -302,7 +299,7 @@ export default function PbbAbout() {
       </section>
 
       {/* 04. OUR TEAM — LEADERSHIP CAROUSEL */}
-      <section className="border-b border-[var(--pbb-line)] bg-[var(--pbb-surface)] py-20 md:py-28">
+      {/* <section className="border-b border-[var(--pbb-line)] bg-[var(--pbb-surface)] py-20 md:py-28">
         <div className="container-x">
           <motion.div
             {...fadeUp}
@@ -391,7 +388,7 @@ export default function PbbAbout() {
             })}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* 05. CLOSING INVITATION TO CONTACT — matching Home page faded side imagery & golden arcs */}
       <section className="relative overflow-hidden border-t border-[var(--pbb-line)] bg-[var(--pbb-bg)] py-28 text-center md:py-36">
@@ -423,27 +420,26 @@ export default function PbbAbout() {
         <motion.div {...fadeUp} className="container-x relative z-20 text-center">
           <p className="kicker mx-auto justify-center">Next Step</p>
           <h2 className="h-section mx-auto mt-5 max-w-3xl text-[var(--pbb-ink)]">
-            Interested in Leasing at Pebbles Business Bay?
+            YOUR NEXT COMMERCIAL MILESTONE BEGINS HERE.
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base leading-[1.8] text-[var(--pbb-muted)]">
-            Schedule a private tour with our leasing concierge or explore
-            floor-plate availability.
+           Discover an address that brings together architectural distinction, modern infrastructure, and lasting commercial potential. Enquire to explore available spaces and ownership opportunities.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/contact"
               className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[var(--pbb-gold)] px-8 py-4 font-ui text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[var(--pbb-gold-ink)] transition-opacity duration-300 hover:opacity-90"
             >
-              <span>Go to Contact Page</span>
+              <span>Enquiry Form</span>
               <ArrowRight size={15} />
             </Link>
-            <Link
+            {/* <Link
               to="/"
               className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[var(--pbb-line)] bg-[var(--pbb-surface)] px-8 py-4 font-ui text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[var(--pbb-ink)] transition-colors duration-300 hover:border-[var(--pbb-gold)] hover:text-[var(--pbb-gold)]"
             >
               <ArrowLeft size={15} />
               <span>Back to Home</span>
-            </Link>
+            </Link> */}
           </div>
         </motion.div>
       </section>
