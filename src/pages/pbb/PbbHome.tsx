@@ -45,41 +45,36 @@ const AMENITIES: Pillar[] = [
     name: "Entrance Lobby",
     line: "Double-Height Grand Arrival",
     icon: ShieldCheck,
-    image:
-      "https://pebblesbusinessbay.com/wp-content/uploads/2026/01/Mask-group-10.png",
+    image: "/amenities/entrance-lobby.jpg",
     alt: "Entrance Lobby at Pebbles Business Bay",
   },
   {
     name: "Indoor - Food Court",
     line: "Curated Dining & Hospitality",
     icon: UsersThree,
-    image:
-      "https://pebblesbusinessbay.com/wp-content/uploads/2026/01/Mask-group-11.png",
+    image: "/amenities/food-court.jpg",
     alt: "Indoor Food Court at Pebbles Business Bay",
   },
   {
     name: "Cafeteria",
     line: "Refreshed Breakouts & Dining",
     icon: Tree,
-    image:
-      "https://pebblesbusinessbay.com/wp-content/uploads/2026/01/Mask-group-13.png",
+    image: "/amenities/cafeteria.jpg",
     alt: "Cafeteria at Pebbles Business Bay",
   },
   {
-    name: "Fastag Entry System",
-    line: "Seamless Automated Access",
+    name: "Multi-Level Parking",
+    line: "Automated Fastag Access",
     icon: Compass,
-    image:
-      "https://pebblesbusinessbay.com/wp-content/uploads/2026/01/Mask-group-23.png",
-    alt: "Fastag Entry System at Pebbles Business Bay",
+    image: "/amenities/parking.jpg",
+    alt: "Multi-Level Parking at Pebbles Business Bay",
   },
   {
-    name: "Bus Drop Off",
-    line: "Dedicated Transit Connectivity",
+    name: "Courtside Cafe & Sports",
+    line: "Recreation & Breakout Zone",
     icon: Sun,
-    image:
-      "https://pebblesbusinessbay.com/wp-content/uploads/2026/01/Mask-group-19.png",
-    alt: "Bus Drop Off zone at Pebbles Business Bay",
+    image: "/amenities/courtside-cafe.jpg",
+    alt: "Courtside Cafe and indoor sports court at Pebbles Business Bay",
   },
 ];
 
