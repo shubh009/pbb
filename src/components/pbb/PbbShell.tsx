@@ -37,7 +37,7 @@ function PbbLogo({ compact = false }: { compact?: boolean }) {
   return (
     <Link to="/" className="group inline-flex items-center gap-3 shrink-0">
       <img
-        src="https://pebblesbusinessbay.com/wp-content/uploads/2025/12/cropped-PBB_Final-logo_symbol-2-1-270x270.png"
+        src="/logos/pbb-logo.png"
         alt="Pebbles Business Bay"
         className="h-10 w-10 rounded-lg object-contain transition-transform duration-300 group-hover:scale-105"
       />
@@ -558,7 +558,7 @@ export function PbbShell({ children }: { children: ReactNode }) {
             <div className="md:col-span-4">
               <div className="flex items-center gap-3">
                 <img
-                  src="https://pebblesbusinessbay.com/wp-content/uploads/2025/12/cropped-PBB_Final-logo_symbol-2-1-270x270.png"
+                  src="/logos/pbb-logo.png"
                   alt="Pebbles Business Bay"
                   className="h-12 w-12 rounded-lg object-contain"
                 />
@@ -571,10 +571,20 @@ export function PbbShell({ children }: { children: ReactNode }) {
                   </div>
                 </div>
               </div>
+              <a
+                href="https://maharera.mahaonline.gov.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 rounded-md border border-pearl/15 bg-pearl/[0.04] px-3 py-1.5 font-ui text-[0.68rem] tracking-[0.06em] text-pearl/85 transition-colors hover:border-[#D4B47A]/60 hover:text-[#D4B47A]"
+              >
+                <span className="text-[0.6rem] uppercase tracking-[0.14em] text-[#D4B47A]">
+                  MahaRERA
+                </span>
+                <span className="font-semibold">PC1260002602561</span>
+              </a>
               <p className="mt-5 max-w-sm text-[0.9rem] leading-[1.85] text-pearl/65">
                 Premium Grade-A office spaces in Wakad, Pune designed to
-                redefine productivity. Intended solely for leasing — not
-                applicable for sale.
+                redefine productivity.
               </p>
               <div className="mt-7 flex gap-5">
                 {[
@@ -725,9 +735,9 @@ export function PbbShell({ children }: { children: ReactNode }) {
               © {new Date().getFullYear()} Pebbles Business Bay · Abhinav Group,
               Pune. All rights reserved.
             </p>
-            <div className="flex flex-wrap gap-6 font-ui text-[0.62rem] uppercase tracking-[0.16em] text-pearl/55">
+            {/* <div className="flex flex-wrap gap-6 font-ui text-[0.62rem] uppercase tracking-[0.16em] text-pearl/55">
               <span>Leasing Only · Not For Sale</span>
-            </div>
+            </div> */}
           </div>
         </div>
       </footer>

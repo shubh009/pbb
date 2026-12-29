@@ -36,8 +36,8 @@ const PEDIGREE_METRICS = [
   {
     value: 100,
     suffix: "%",
-    label: "Leasing Model",
-    detail: "Curated tenant mix · Not applicable for sale",
+    label: "Grade-A Standards",
+    detail: "Handpicked occupiers · Consistent upkeep",
   },
 ] as const;
 
@@ -65,7 +65,7 @@ const PILLARS = [
   },
   {
     num: "04",
-    title: "Concierge Leasing",
+    title: "Concierge Support",
     description:
       "Dedicated relationship desk for bespoke fit-outs and seamless onboarding.",
     icon: Handshake,
@@ -147,7 +147,7 @@ export default function PbbAbout() {
                   to="/contact"
                   className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[var(--pbb-gold)] px-7 py-3.5 font-ui text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[var(--pbb-gold-ink)] transition-opacity duration-300 hover:opacity-90"
                 >
-                  Contact Leasing Desk
+                  Contact Site Desk 
                 </Link>
                 <Link
                   to="/walkthrough-360"
@@ -181,7 +181,7 @@ export default function PbbAbout() {
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0B1016]/90 via-[#0B1016]/45 to-transparent" />
                 <span className="absolute left-5 top-5 rounded-full border border-[var(--pbb-gold)]/70 bg-[var(--pbb-bg)]/92 px-3.5 py-1.5 font-ui text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-[var(--pbb-gold)] backdrop-blur-sm">
-                  Leasing Only · Grade-A Tower
+                   Grade-A Tower
                 </span>
                 <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-white/15 bg-[#0B1016]/75 p-4 text-center text-[#FAF7F2] backdrop-blur-md">
                   <div className="font-display text-sm tracking-[0.08em]">

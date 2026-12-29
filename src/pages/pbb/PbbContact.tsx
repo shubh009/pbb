@@ -152,7 +152,7 @@ export default function PbbContact() {
                 </h1>
                 <div className="my-5 h-[2px] w-10 rounded-full bg-[var(--pbb-gold)]" />
                 <p className="max-w-lg text-sm leading-[1.8] text-[var(--pbb-muted)] sm:text-base">
-                  Connect with our leasing concierge for floor-plate
+                  Connect with our concierge for floor-plate
                   availability, custom fit-outs, and private site visits at
                   Pebbles Business Bay.
                 </p>
@@ -259,7 +259,7 @@ export default function PbbContact() {
                   Get in Touch
                 </h2>
                 <p className="mt-3 text-[0.95rem] leading-[1.85] text-[var(--pbb-muted)] sm:text-[1rem]">
-                  Share your details, and our leasing team will connect with
+                  Share your details, and our team will connect with
                   you.
                 </p>
 
@@ -444,7 +444,7 @@ export default function PbbContact() {
               Find Us on Google Map
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-[1.85] text-[var(--pbb-muted)] sm:text-lg">
-              Visit Pebbles Business Bay in Wakad, Pune. Our leasing team will
+              Visit Pebbles Business Bay in Wakad, Pune. Our team will
               be happy to welcome you and assist with your enquiries.
             </p>
           </motion.div>

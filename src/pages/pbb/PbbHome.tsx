@@ -107,7 +107,7 @@ function ShowcasePanel() {
             />
           </motion.div>
           <span className="absolute left-0 top-6 rounded-r-lg bg-[var(--pbb-bg)]/95 px-5 py-2 font-ui text-[0.56rem] font-semibold uppercase tracking-[0.26em] text-[var(--pbb-gold)]">
-            Leasing Only · Grade-A Tower
+             Grade-A Tower
           </span>
         </Link>
 
@@ -119,9 +119,9 @@ function ShowcasePanel() {
             <h3 className="mt-3 font-display text-[1.9rem] uppercase leading-[1.05] tracking-[0.04em] text-[var(--pbb-ink)] md:text-[2.3rem]">
               Pebbles Business Bay
             </h3>
-            <p className="mt-4 font-body text-[1.05rem] italic text-[var(--pbb-gold)]">
-              Designed exclusively for leasing — never for sale.
-            </p>
+            {/* <p className="mt-4 font-body text-[1.05rem] italic text-[var(--pbb-gold)]">
+              Designed exclusively for  — never for sale.
+            </p> */}
             <p className="mt-5 max-w-sm text-[0.98rem] leading-[1.8] text-[var(--pbb-muted)]">
               Expansive 31,682 sq. ft. column-free floor plates, 21 high-speed
               lifts, automated robotic parking, and a curated retail podium
@@ -164,7 +164,7 @@ export default function PbbHome() {
   return (
     <div className="w-full">
       {/* 01. HERO — Full-screen autoplay video (default muted with sound toggle) */}
-      <section className="relative h-[calc(100vh-66px)] sm:h-[calc(100vh-78px)] md:h-[calc(100vh-86px)] min-h-[420px] w-full overflow-hidden border-b border-[var(--pbb-line)] bg-[#0B1016]">
+      <section className="relative aspect-video max-h-[calc(100vh-66px)] sm:max-h-[calc(100vh-78px)] md:max-h-[calc(100vh-86px)] w-full overflow-hidden border-b border-[var(--pbb-line)] bg-[#0B1016]">
         <video
           ref={videoRef}
           autoPlay
@@ -173,7 +173,7 @@ export default function PbbHome() {
           playsInline
           poster="/360/Entrance_360.png"
           aria-label="Pebbles Business Bay architectural film"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
         >
           <source src="/brand/pbb-banner-video.mp4" type="video/mp4" />
         </video>

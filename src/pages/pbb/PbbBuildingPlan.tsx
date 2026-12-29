@@ -107,7 +107,7 @@ const MEP_SPECS = [
     code: "01 · Total Leasable Area",
     value: "5,70,308 Sq. Ft.",
     description:
-      "Institutional-grade office inventory built solely for leasing.",
+      "Institutional-grade office inventory",
     icon: BuildingOffice,
   },
   {
@@ -611,12 +611,12 @@ export default function PbbBuildingPlan() {
         <PbbBlueprintCtaBg />
 
         <motion.div {...fadeUp} className="container-x relative z-20">
-          <p className="kicker mx-auto justify-center">Bespoke Leasing</p>
+          <p className="kicker mx-auto justify-center">Pabbles Business Bay</p>
           <h2 className="h-section mx-auto mt-5 max-w-3xl text-[var(--pbb-ink)]">
             Plan Your Office Space at Pebbles Business Bay
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base leading-[1.8] text-[var(--pbb-muted)]">
-            Connect with our leasing desk for custom floor-plate fit-outs, or
+            Connect with our site concierge for custom floor-plate fit-outs, or
             preview the campus in 360°.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">

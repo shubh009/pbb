@@ -333,7 +333,7 @@ export default function PbbLocation() {
             Visit Pebbles Business Bay
           </h2>
           <p className="mx-auto mt-7 max-w-xl text-lg leading-[1.85] text-[var(--pbb-muted)]">
-            Schedule a guided site tour with our leasing concierge or preview
+            Schedule a guided site tour with our site concierge or preview
             the interiors in 360°.
           </p>
           <div className="mt-12 flex flex-wrap items-center justify-center gap-5">
